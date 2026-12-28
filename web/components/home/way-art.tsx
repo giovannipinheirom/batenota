@@ -6,7 +6,7 @@ export const WAYS = ["sale", "repeat", "sheet", "ai"] as const;
 export type Way = (typeof WAYS)[number];
 
 const at = (i: number) => ({ "--i": i }) as React.CSSProperties;
-const FRAME = "mt-8 flex min-h-[208px] flex-1 flex-col justify-center text-[15px]";
+const FRAME = "mt-6 flex md:mt-8 md:min-h-[208px] flex-1 flex-col justify-center text-[15px]";
 const Done = ({ children }: { children: string }) => (
   <span className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-via-amarela px-2.5 py-1 text-[14px] font-semibold text-ink"><Check size={14} strokeWidth={3} />{children}</span>
 );

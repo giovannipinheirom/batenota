@@ -17,10 +17,10 @@ afterEach(cleanup);
 const rows = (container: HTMLElement) => [...container.querySelectorAll("details")];
 
 describe("home FAQ", () => {
-  it.each(["pt", "en"] as const)("starts with only the first of five open, with every answer in the HTML, in %s", (locale) => {
+  it.each(["pt", "en"] as const)("starts with only the first of six open, with every answer in the HTML, in %s", (locale) => {
     const { container } = wrap(locale);
-    expect(rows(container)).toHaveLength(5);
-    expect(rows(container).map((row) => row.open)).toEqual([true, false, false, false, false]);
+    expect(rows(container)).toHaveLength(6);
+    expect(rows(container).map((row) => row.open)).toEqual([true, false, false, false, false, false]);
     for (const row of rows(container)) expect(row.querySelector("summary h3")).toBeTruthy();
     for (const row of rows(container)) expect(row.querySelector("p")?.textContent?.trim().length).toBeGreaterThan(40);
   });
@@ -37,7 +37,7 @@ describe("home FAQ", () => {
 
   it.each(["pt", "en"] as const)("the types answer follows NFE_PRODUCTION_ENABLED, in the page, the schema and llms.txt, in %s", (locale) => {
     const test = (locale === "pt" ? pt : en).LandingFaq.items.types.aTest;
-    const answer = () => rows(wrap(locale).container)[0].querySelector("p")!.textContent!;
+    const answer = () => rows(wrap(locale).container).at(-1)!.querySelector("p")!.textContent!;
     expect(answer()).toContain(test);
     expect(faqMarkdown(locale)).toContain(test);
     expect(answer()).not.toContain("NFE_PRODUCTION_ENABLED");

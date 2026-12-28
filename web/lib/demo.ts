@@ -9,20 +9,21 @@ export const DEMO_ZIP = DEMO && process.env.NEXT_PUBLIC_DEMO_ZIP === "1";
 type Messages = Record<string, unknown>;
 
 /** Without the API nobody can create an account: the same buttons open the demonstration. */
-const LABELS: Record<string, { start: string; code: string }> = {
-  pt: { start: "Ver demonstração", code: "Baixar o código" },
-  en: { start: "See the demo", code: "Download the code" },
+const LABELS: Record<string, { start: string; code: string; closing: string }> = {
+  pt: { start: "Ver demonstração", code: "Baixar o código", closing: "Veja o painel funcionando, com dados de exemplo. Não precisa criar conta." },
+  en: { start: "See the demo", code: "Download the code", closing: "See the dashboard at work, with sample data. No account needed." },
 };
 
 export function demoMessages<T extends Messages>(messages: T, locale: string): T {
   if (!DEMO) return messages;
-  const { start, code } = LABELS[locale] ?? LABELS.pt;
+  const { start, code, closing } = LABELS[locale] ?? LABELS.pt;
   const patch = (section: string, values: Messages) => ({ ...(messages[section] as Messages), ...values });
   const page = messages.IntegrationsPage as { contribute: Messages; hero: Messages };
+  const home = messages.Home as { closing: Messages };
   return {
     ...messages,
     Nav: patch("Nav", { startFree: start }),
-    Home: patch("Home", { start }),
+    Home: patch("Home", { start, closing: { ...home.closing, lead: closing } }),
     IntegrationsPage: patch("IntegrationsPage", { contribute: DEMO_ZIP ? { ...page.contribute, example: code } : page.contribute, hero: { ...page.hero, cta: start } }),
   };
 }

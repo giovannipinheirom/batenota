@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Check } from "lucide-react";
+import { Check, Mail } from "lucide-react";
 import { HeroPanel } from "@/components/home/hero-panel";
 import { WAYS, WayArt } from "@/components/home/way-art";
 import { StepArt } from "@/components/home/step-art";
@@ -14,42 +14,34 @@ import { Reveal } from "@/components/site/reveal";
 import { BUTTON_INK, BUTTON_INK_OUTLINE, BUTTON_ON_BLUE, BUTTON_YELLOW, CONTAINER, H1, LEAD, SIGNUP_HREF } from "@/components/site/ui";
 import { MatchMark } from "@/components/ui/brand-logo";
 import { NoBreakTerms } from "@/lib/blog/inline";
-import { YEAR_TOTAL } from "@/lib/home-sample";
 import type { NfeStatus } from "@/lib/nfe-availability";
 import { cn } from "@/lib/utils";
 
 const STEPS = ["company", "connect", "sell"] as const;
 const CONTROL = ["alert", "outside", "month"] as const;
-/** Of the sample year, what was typed in by hand. */
-const TYPED_IN = 4500;
 const AFTER_SALE = ["refund", "taxId", "companies"] as const;
 /** Place in the sequence of an entrance. */
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
-/** The MEI card of the dashboard, with sample data. No limit in reais: it changes by law, and the dashboard has it. */
-function RevenueCard() {
+/** The e-mail a MEI gets near the limit (meiLimitEmail in the API), with sample data. No limit in reais: it changes by law. */
+function LimitNotice() {
   const t = useTranslations("Home.panel");
-  const money = new Intl.NumberFormat(useLocale() === "pt" ? "pt-BR" : "en-US", { style: "currency", currency: "BRL" });
   return (
-    <div className="rise rounded-[20px] bg-white p-6 text-text shadow-[0_40px_80px_-32px_rgba(0,0,0,0.6)] sm:p-8" style={order(2)}>
-      <div className="flex items-baseline justify-between gap-3 text-[16px]">
-        <span className="font-semibold">{t("meter.title")}</span>
-        <span className="text-[15px] text-text-2">{t("tag")}</span>
-      </div>
-      <p className="mt-4 font-display text-[clamp(40px,5vw,60px)] font-bold leading-none tracking-[-0.025em] tabular-nums">{money.format(YEAR_TOTAL)}</p>
+    <figure className="rise rounded-[20px] bg-white p-6 text-text shadow-[0_40px_80px_-32px_rgba(0,0,0,0.6)] sm:p-8" style={order(2)}>
+      <figcaption className="flex items-center justify-between gap-3 text-[15px]">
+        <span className="flex items-center gap-3 text-[16px] font-semibold"><span aria-hidden className="flex size-10 items-center justify-center rounded-[12px] bg-via-rosa text-ink"><Mail size={19} /></span>{t("notice.from")}</span>
+        <span className="text-text-2">{t("tag")}</span>
+      </figcaption>
+      <p className="mt-6 text-balance font-display text-[clamp(26px,2.8vw,36px)] font-bold leading-[1.1] tracking-[-0.02em]"><NoBreakTerms text={t("notice.subject")} /></p>
+      <p className="mt-3 text-pretty text-[16px] leading-[1.55] text-text-2">{t("notice.body")}</p>
       <div aria-hidden className="mt-7 h-4 overflow-hidden rounded-full bg-active">
-        <div className="draw h-full w-[56%] rounded-full bg-accent" style={order(8)} />
+        <div className="draw h-full w-[80%] rounded-full bg-accent" style={order(8)} />
       </div>
-      <p className="mt-4 inline-flex items-center gap-2 rounded-[8px] bg-via-amarela px-3 py-1.5 text-[15px] font-semibold text-ink"><Check aria-hidden size={16} strokeWidth={3} />{t("meter.status")}</p>
-      <dl className="mt-6 text-[16px]">
-        {([["issued", YEAR_TOTAL - TYPED_IN], ["manual", TYPED_IN]] as const).map(([key, value]) => (
-          <div key={key} className="flex items-baseline justify-between gap-4 border-t border-border py-3.5 last:pb-0">
-            <dt className="text-text-2">{t(`meter.${key}`)}</dt>
-            <dd className="whitespace-nowrap font-medium tabular-nums">{money.format(value)}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+      <p className="mt-3 flex justify-between gap-4 text-[16px]">
+        <span>{t("notice.used")} <strong className="font-semibold">80%</strong></span>
+        <span>{t("notice.left")} <strong className="font-semibold">20%</strong></span>
+      </p>
+    </figure>
   );
 }
 
@@ -89,11 +81,12 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
             <Image src="/fotos/nota-no-computador.jpg" alt={t("photos.laptop")} width={1400} height={1008} sizes="(min-width: 1024px) 528px, 100vw" className="photo-print picote h-auto w-full rounded-t-[18px]" />
           </Reveal>
           <Reveal className="mt-14">
-            <ol className="grid gap-x-8 gap-y-14 md:grid-cols-3">
+            <ol className="grid gap-x-8 gap-y-10 md:grid-cols-3">
               {STEPS.map((key, index) => (
                 <li key={key} className="rise" style={order(index * 2)}>
-                  <StepArt step={key} />
-                  <div className="mt-7 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4">
+                  {/* On a phone the words are enough: the drawings only made the page longer. */}
+                  <div className="mb-7 max-md:hidden"><StepArt step={key} /></div>
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4">
                     <span aria-hidden className="font-display text-[40px] font-bold leading-none text-accent">{index + 1}</span>
                     <h3 className="text-balance text-[22px] font-semibold leading-snug"><NoBreakTerms text={t(`steps.${key}.title`)} /></h3>
                   </div>
@@ -111,7 +104,7 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
               <article key={way} className={cn("rise flex min-w-0 flex-col rounded-[24px] bg-white p-6 sm:p-8", index % 3 === 0 ? "lg:col-span-7" : "lg:col-span-5")} style={order(index)}>
                 <h3 className="text-balance font-display text-[clamp(24px,2.4vw,30px)] font-bold leading-tight tracking-[-0.015em]">{t(`ways.${way}.title`)}</h3>
                 <p className="mt-2.5 max-w-[480px] text-pretty text-[16px] leading-[1.55] text-text-2"><NoBreakTerms text={t(`ways.${way}.body`)} /></p>
-                <WayArt way={way} />
+                <div className={cn("flex flex-1 flex-col", (way === "repeat" || way === "sheet") && "max-md:hidden")}><WayArt way={way} /></div>
               </article>
             ))}
           </Reveal>
@@ -121,7 +114,7 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
         <Section id="faturamento" labelledBy="home-panel" className="bg-ink text-white">
           <Reveal className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
             <div className="rise"><SectionIntro id="home-panel" title={t("panel.title")} lead={t("panel.lead")} tone="ink" /></div>
-            <RevenueCard />
+            <LimitNotice />
           </Reveal>
           <Reveal className="mt-16 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {CONTROL.map((key, index) => (
