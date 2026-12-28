@@ -33,6 +33,18 @@ describe("home page", () => {
     expect(strip.textContent).toContain("Em breve: Mercado Pago, Asaas, Pagar.me, Eduzz e Monetizze.");
   });
 
+  it("rolls every live platform through each column, always showing all of them", () => {
+    wrap("pt");
+    const columns = within(screen.getByRole("region", { name: "Plataformas integradas" })).getAllByRole("listitem")
+      .map((li) => [li.textContent, ...[...li.querySelectorAll("[aria-hidden]")].map((name) => name.getAttribute("data-name"))]);
+    // The keyframes of globals.css count on seven names per column.
+    for (const column of columns) {
+      expect(column).toHaveLength(7);
+      expect(column[6]).toBe(column[0]);
+    }
+    for (let step = 0; step < 7; step++) expect(new Set(columns.map((column) => column[step])).size).toBe(6);
+  });
+
   it("opens and closes the mobile menu", () => {
     wrap("pt");
     const button = screen.getByRole("button", { name: "Abrir menu" });
