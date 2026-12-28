@@ -1112,7 +1112,17 @@
     "how": "Como funciona",
     "integrations": "Integrações",
     "docs": "Documentação",
-    "questions": "Dúvidas"
+    "questions": "Dúvidas",
+    "product": "Produto",
+    "billing": "Controle de faturamento",
+    "after": "Depois da venda",
+    "allIntegrations": "Ver todas as integrações",
+    "search": {
+      "open": "Buscar no site",
+      "close": "Fechar busca",
+      "placeholder": "O que você procura?",
+      "empty": "Nenhuma página com esse nome. Tente outra palavra."
+    }
   },
   "Site": {
     "note": {

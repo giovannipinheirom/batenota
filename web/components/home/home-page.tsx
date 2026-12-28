@@ -140,7 +140,7 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
           </Reveal>
         </Section>
 
-        <Section labelledBy="home-panel" className="bg-ink text-white [perspective:1600px]">
+        <Section id="faturamento" labelledBy="home-panel" className="bg-ink text-white [perspective:1600px]">
           <Reveal className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
             <div className="rise"><SectionIntro id="home-panel" title={t("panel.title")} lead={t("panel.lead")} tone="ink" /></div>
             <RevenueCard />
@@ -161,7 +161,7 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
           </Reveal>
         </Section>
 
-        <PaperSection labelledBy="home-after">
+        <PaperSection id="depois-da-venda" labelledBy="home-after">
           <Reveal className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr]">
             <div className="rise"><SectionIntro id="home-after" title={t("after.title")} tone="paper" /></div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">

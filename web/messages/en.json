@@ -1112,7 +1112,17 @@
     "how": "How it works",
     "integrations": "Integrations",
     "docs": "Documentation",
-    "questions": "Questions"
+    "questions": "Questions",
+    "product": "Product",
+    "billing": "Revenue control",
+    "after": "After the sale",
+    "allIntegrations": "See all integrations",
+    "search": {
+      "open": "Search the site",
+      "close": "Close search",
+      "placeholder": "What are you looking for?",
+      "empty": "No page with that name. Try another word."
+    }
   },
   "Site": {
     "note": {
