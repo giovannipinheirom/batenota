@@ -1216,7 +1216,7 @@
         },
         "consulting": {
           "service": "Consultoria",
-          "customer": "Padaria Estrela",
+          "customer": "Padaria Aurora",
           "source": "Woovi",
           "amount": "R$ 450,00"
         },
@@ -1252,7 +1252,13 @@
           "title": "O mês pronto para o contador",
           "body": "Ligue o envio e, no dia 1, o contador recebe um link com XML, PDF e resumo do mês anterior. Em qualquer regime."
         }
-      }
+      },
+      "status": {
+        "authorized": "Autorizada",
+        "queued": "Na fila",
+        "pending": "Falta dado"
+      },
+      "label": "Exemplo do painel da Batenota: uma venda chega e a nota é autorizada"
     },
     "after": {
       "title": "Depois da venda, também.",
@@ -1316,8 +1322,7 @@
     },
     "photos": {
       "laptop": "Mulher sorrindo enquanto usa o computador na mesa de trabalho",
-      "phone": "Mulher sorri ao olhar o celular, ao lado do notebook",
-      "notice": "Homem sorri ao olhar o celular, sentado à mesa de trabalho"
+      "phone": "Mulher sorri ao olhar o celular, ao lado do notebook"
     },
     "ways": {
       "title": "Do seu jeito.",
@@ -1350,110 +1355,6 @@
         },
         "ask": "Emite uma nota de R$ 450 de consultoria para a Padaria Estrela.",
         "reply": "Nota de R$ 450,00 para a Padaria Estrela. Posso emitir?"
-      }
-    },
-    "film": {
-      "label": "A Batenota funcionando",
-      "play": "Tocar demonstração",
-      "pause": "Pausar demonstração",
-      "sample": "Demonstração com dados de exemplo.",
-      "chapters": {
-        "sale": "A venda chega",
-        "note": "O cliente recebe",
-        "manual": "Você emite na hora",
-        "year": "O ano sob controle"
-      },
-      "nav": {
-        "home": "Início",
-        "notes": "Notas",
-        "customers": "Clientes",
-        "companies": "Empresas",
-        "integrations": "Integrações"
-      },
-      "queued": "Na fila",
-      "authorized": "Autorizada",
-      "toast": {
-        "title": "Venda aprovada",
-        "body": "Hotmart, R$ 497,00"
-      },
-      "home": {
-        "title": "Início",
-        "month": "Notas de dezembro",
-        "authorized": "autorizadas"
-      },
-      "rows": {
-        "new": {
-          "service": "Curso de fotografia",
-          "customer": "Maria Souza",
-          "source": "Hotmart",
-          "amount": "R$ 497,00"
-        },
-        "consulting": {
-          "service": "Consultoria",
-          "customer": "Padaria Aurora",
-          "source": "Woovi",
-          "amount": "R$ 450,00"
-        },
-        "subscription": {
-          "service": "Assinatura mensal",
-          "customer": "João Lima",
-          "source": "Stripe",
-          "amount": "R$ 89,00"
-        },
-        "workshop": {
-          "service": "Oficina de vídeo",
-          "customer": "Escola Prado",
-          "source": "Kiwify",
-          "amount": "R$ 2.100,00"
-        },
-        "mentoring": {
-          "service": "Mentoria",
-          "customer": "Carla Mendes",
-          "source": "PushinPay",
-          "amount": "R$ 1.200,00"
-        }
-      },
-      "note": {
-        "title": "NFS-e nº 128",
-        "new": "Nova nota",
-        "amount": "Valor da nota",
-        "service": "Serviço",
-        "customer": "Cliente",
-        "source": "Vendido pela",
-        "steps": {
-          "1": {
-            "title": "Venda paga",
-            "body": "Aviso recebido da Hotmart"
-          },
-          "2": {
-            "title": "Nota autorizada",
-            "body": "PDF e XML prontos"
-          },
-          "3": {
-            "title": "Cliente avisado",
-            "body": "Nota enviada por e-mail"
-          }
-        }
-      },
-      "form": {
-        "title": "Nova nota",
-        "taxId": "CPF ou CNPJ",
-        "customer": "Cliente",
-        "service": "Serviço",
-        "amount": "Valor",
-        "issue": "Emitir nota",
-        "done": "Nota emitida",
-        "doneBody": "Padaria Aurora, R$ 450,00"
-      },
-      "year": {
-        "title": "Estúdio Exemplo, MEI",
-        "label": "Faturado no ano",
-        "total": "R$ 48.600,00",
-        "within": "Dentro do limite do MEI",
-        "issued": "Notas emitidas pela Batenota",
-        "issuedTotal": "R$ 44.100,00",
-        "manual": "Informado por você",
-        "manualTotal": "R$ 4.500,00"
       }
     }
   },

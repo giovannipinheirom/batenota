@@ -54,7 +54,7 @@ O `BATENOTA.md` tem a lista antes de pôr no ar.
 
 Arquivos que mais importam:
 - `web/app/globals.css`: cores e estilos. `web/components/ui/brand-logo.tsx`: logo.
-- `web/components/home/home-page.tsx`: página inicial. `web/components/home/product-film.tsx` e `web/lib/film.ts`: o painel animado que toca como vídeo (cenas, câmera e tempos). `web/components/site/`: cabeçalho, rodapé e blocos.
+- `web/components/home/home-page.tsx`: página inicial. `web/components/home/hero-panel.tsx`: o painel do topo. `web/components/site/`: cabeçalho, rodapé e blocos.
 - `web/messages/pt.json` e `en.json`: todos os textos. Mude os dois juntos.
 - `web/lib/site-pages.ts`: páginas do original fora do ar (preços, blog, parceiros e outras).
 - `web/lib/demo.ts`, `web/lib/demo-api.ts` e `web/vercel.json`: modo demonstração.
