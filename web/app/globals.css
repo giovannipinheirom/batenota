@@ -586,7 +586,7 @@ html {
 .fade-in { animation: fade-in 0.5s ease-out backwards; }
 .row-in > td { animation: fade-in 0.5s ease-out calc(0.2s + var(--i, 0) * 0.05s) backwards; }
 
-/* Home, first screen: the title rises, the slot prints the receipt, the coin lands on it. Plays once. */
+/* Home, first screen: the title rises and the notices of the sale arrive over the photo. Plays once. */
 @keyframes line-up {
   from { clip-path: inset(0 0 100% 0); transform: translateY(70%); }
   to { clip-path: inset(-20% -5% -25% -5%); transform: none; }
@@ -594,24 +594,6 @@ html {
 .line-up { animation: line-up 0.8s var(--ease-out-soft) calc(var(--i, 0) * 0.12s) backwards; }
 @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
 .hero-in { animation: hero-in 0.7s var(--ease-out-soft) calc(0.35s + var(--i, 0) * 0.08s) backwards; }
-@keyframes receipt-print {
-  0% { transform: translateY(-101%); }
-  22%, 30% { transform: translateY(-70%); }
-  50%, 58% { transform: translateY(-44%); }
-  76%, 82% { transform: translateY(-22%); }
-  100% { transform: none; }
-}
-.receipt-print { animation: receipt-print 1.7s ease-in-out 0.4s backwards; }
-@keyframes printer-light { 50% { opacity: 0.2; } }
-.printer-light { animation: printer-light 0.34s linear 0.4s 5; }
-@keyframes coin-land {
-  0% { opacity: 0; transform: translate(60px, -260px) rotate(-120deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-  15% { opacity: 1; }
-  55% { transform: translate(8px, 0) rotate(-14deg) scale(1.06, 0.92); animation-timing-function: ease-out; }
-  75% { transform: translate(2px, -22px) rotate(4deg); animation-timing-function: ease-in; }
-  100% { transform: none; }
-}
-.coin-land { animation: coin-land 0.85s linear 2s backwards; }
 @keyframes hero-moon { from { transform: scale(0.6); } }
 .hero-moon { animation: hero-moon 1.4s var(--ease-out-soft) backwards; }
 
@@ -654,17 +636,13 @@ html {
 [data-reveal="wait"] .match-coin { opacity: 0; transform: translateX(34px); }
 [data-reveal="wait"] .match-lens { opacity: 0; }
 
-/* The sample dashboard lies back and stands up as it comes into view, where the browser can tie it to the scroll. */
+/* The film lies back and stands up as it comes into view, where the browser can tie it to the scroll. */
 @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
   @supports (animation-timeline: view()) {
-    @keyframes panel-tilt { from { transform: rotateX(18deg) scale(0.94); } to { transform: none; } }
-    .panel-tilt { transform-origin: 50% 0; animation: panel-tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes film-window { from { transform: rotateX(18deg) scale(0.94); } to { transform: none; } }
+    .film-window { transform-origin: 50% 0; animation: film-window linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }
-@keyframes tick-in { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
-.tick-in { animation: tick-in 0.45s cubic-bezier(0.34, 1.5, 0.6, 1) backwards; }
-@keyframes just-issued { from { background-color: #fff0bd; } to { background-color: transparent; } }
-.just-issued { animation: just-issued 2s ease-out; }
 
 /* Answers open and close with height, where the browser can animate it. */
 @supports (interpolate-size: allow-keywords) {
