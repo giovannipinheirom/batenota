@@ -615,6 +615,22 @@ html {
 @keyframes hero-moon { from { transform: scale(0.6); } }
 .hero-moon { animation: hero-moon 1.4s var(--ease-out-soft) backwards; }
 
+/* Home, platforms: each column holds seven names (the six live platforms and the first again) and rolls one at a time. */
+.roller-name::before { content: attr(data-name) / ""; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes roller {
+    0.00%, 11.67% { transform: translateY(calc(-100% * 0 / 7)); }
+    16.67%, 28.33% { transform: translateY(calc(-100% * 1 / 7)); }
+    33.33%, 45.00% { transform: translateY(calc(-100% * 2 / 7)); }
+    50.00%, 61.67% { transform: translateY(calc(-100% * 3 / 7)); }
+    66.67%, 78.33% { transform: translateY(calc(-100% * 4 / 7)); }
+    83.33%, 95.00% { transform: translateY(calc(-100% * 5 / 7)); }
+    100.00% { transform: translateY(calc(-100% * 6 / 7)); }
+  }
+  .roller { animation: roller 15s cubic-bezier(0.65, 0, 0.25, 1) calc(var(--i, 0) * 0.12s) infinite; }
+  .roller-row:hover .roller { animation-play-state: paused; }
+}
+
 /* Entrances on scroll (components/site/reveal.tsx). The normal state is the final one; `wait` is the start. */
 .photo-print { transition: clip-path 1.1s var(--ease-out-soft) 0.15s; clip-path: inset(0); }
 [data-reveal="wait"] .photo-print { transition: none; clip-path: inset(0 0 100% 0); }
