@@ -122,7 +122,7 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
           <Reveal className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
             <div className="rise"><SectionIntro id="home-steps" title={t("steps.title")} /></div>
             {/* Stock photos: an illustration, never shown as customers. Sources in docs/fotos.md. */}
-            <Image src="/fotos/fotografa.jpg" alt={t("photos.photographer")} width={1400} height={1008} sizes="(min-width: 1024px) 528px, 100vw" className="photo-print picote h-auto w-full rounded-t-[18px]" />
+            <Image src="/fotos/nota-no-computador.jpg" alt={t("photos.laptop")} width={1400} height={1008} sizes="(min-width: 1024px) 528px, 100vw" className="photo-print picote h-auto w-full rounded-t-[18px]" />
           </Reveal>
           <Reveal className="mt-14">
             <ol className="grid gap-x-8 gap-y-14 md:grid-cols-3">
