@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NextIntlClientProvider, useLocale, useMessages, useTranslations } from "next-intl";
-import { Check, Mail, ShoppingBag } from "lucide-react";
-import { ProductFilm } from "@/components/home/product-film";
+import { useLocale, useTranslations } from "next-intl";
+import { Check } from "lucide-react";
+import { HeroPanel } from "@/components/home/hero-panel";
 import { WAYS, WayArt } from "@/components/home/way-art";
 import { StepArt } from "@/components/home/step-art";
 import { GreenCta, PaperSection, Section, SectionIntro } from "@/components/site/blocks";
@@ -25,30 +25,6 @@ const TYPED_IN = 4500;
 const AFTER_SALE = ["refund", "taxId", "companies"] as const;
 /** Place in the sequence of an entrance. */
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
-
-/** Someone at work getting the news of a sale: the photo, and the notices over it. */
-function SaleNotices() {
-  const t = useTranslations("Home.receipt");
-  const tp = useTranslations("Home.photos");
-  const notices = [
-    { key: "sale", icon: ShoppingBag, title: t("sale"), body: `${t("product")}, ${t("amount")}`, tone: "bg-accent text-white", place: "left-0 top-[5%] lg:-left-14" },
-    { key: "issued", icon: Check, title: t("issued"), body: t("number"), tone: "bg-via-amarela text-ink", place: "right-0 top-[50%] lg:-right-3 xl:-right-8" },
-    { key: "sent", icon: Mail, title: t("sent"), body: t("files"), tone: "bg-via-amarela text-ink", place: "bottom-[8%] left-[6%] lg:-left-6" },
-  ];
-  return (
-    <div className="relative mx-auto w-full max-w-[460px] px-3 lg:mr-0 lg:px-0">
-      <Image src="/fotos/aviso-de-venda.jpg" alt={tp("notice")} width={1128} height={1200} priority sizes="(min-width: 1024px) 460px, 100vw" className="hero-in h-auto w-full rounded-[32px]" />
-      <ul aria-label={t("label")}>
-        {notices.map(({ key, icon: Icon, title, body, tone, place }, index) => (
-          <li key={key} className={cn("hero-in absolute flex items-center gap-3.5 rounded-[18px] bg-white py-3 pl-3 pr-5 text-text shadow-[0_24px_48px_-16px_rgba(17,21,59,0.6)]", place)} style={order(6 + index * 8)}>
-            <span aria-hidden className={cn("flex size-11 flex-none items-center justify-center rounded-[12px]", tone)}><Icon size={21} strokeWidth={2.25} /></span>
-            <span className="leading-snug"><span className="block text-[16px] font-semibold">{title}</span><span className="text-[15px] text-text-2"><NoBreakTerms text={body} /></span></span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 /** The MEI card of the dashboard, with sample data. No limit in reais: it changes by law, and the dashboard has it. */
 function RevenueCard() {
@@ -80,16 +56,15 @@ function RevenueCard() {
 export function HomePage({ nfe }: { nfe?: NfeStatus }) {
   const t = useTranslations("Home");
   const locale = useLocale();
-  const { film } = useMessages().Home;
 
   return (
     <div className="site-ui min-h-screen bg-bg font-sans text-text">
       <SiteHeader />
       <main>
-        <section className="picote relative -mt-20 overflow-hidden bg-accent px-6 pb-[200px] pt-[136px] text-white lg:pb-[300px] lg:pt-[150px]">
+        <section className="picote relative -mt-20 overflow-hidden bg-accent px-6 pb-24 pt-[136px] text-white lg:pb-32 lg:pt-[156px]">
           {/* The coin of the logo, very large, a shade darker than the ground. */}
           <span aria-hidden className="hero-moon absolute -right-[12vw] -top-[18vw] size-[62vw] rounded-full bg-[#1e2b9f] max-lg:top-[46%] max-lg:size-[120vw]" />
-          <div className={cn(CONTAINER, "relative grid items-center gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]")}>
+          <div className={cn(CONTAINER, "relative grid items-center gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]")}>
             <div className="min-w-0">
               <h1 className={cn(H1, "lg:text-[clamp(60px,6.2vw,88px)]")}>
                 <span className="line-up block">{t("hero.titleFirst")} </span>
@@ -102,13 +77,7 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
               </div>
               <p className="hero-in mt-5 text-[15px]" style={order(2)}><NoBreakTerms text={t("hero.note")} /></p>
             </div>
-            <SaleNotices />
-          </div>
-        </section>
-        {/* The film starts over the blue and ends on the white. The browser gets only the texts of this block (see lib/client-messages.ts). */}
-        <section aria-label={t("film.label")} className="relative z-10 -mt-[120px] px-3 pb-16 sm:px-6 lg:-mt-[200px]">
-          <div className="mx-auto w-full max-w-[1168px] [perspective:1800px]">
-            <NextIntlClientProvider locale={locale} messages={{ Home: { film } }}><ProductFilm /></NextIntlClientProvider>
+            <HeroPanel />
           </div>
         </section>
         <PlatformStrip />

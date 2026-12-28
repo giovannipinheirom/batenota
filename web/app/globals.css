@@ -586,7 +586,7 @@ html {
 .fade-in { animation: fade-in 0.5s ease-out backwards; }
 .row-in > td { animation: fade-in 0.5s ease-out calc(0.2s + var(--i, 0) * 0.05s) backwards; }
 
-/* Home, first screen: the title rises and the notices of the sale arrive over the photo. Plays once. */
+/* Home, first screen: the title rises and, in the panel, a sale arrives and its note is authorized. Plays once. */
 @keyframes line-up {
   from { clip-path: inset(0 0 100% 0); transform: translateY(70%); }
   to { clip-path: inset(-20% -5% -25% -5%); transform: none; }
@@ -596,6 +596,15 @@ html {
 .hero-in { animation: hero-in 0.7s var(--ease-out-soft) calc(0.35s + var(--i, 0) * 0.08s) backwards; }
 @keyframes hero-moon { from { transform: scale(0.6); } }
 .hero-moon { animation: hero-moon 1.4s var(--ease-out-soft) backwards; }
+
+@keyframes panel-rows { from { transform: translateY(-84px); } }
+.panel-rows { animation: panel-rows 0.7s cubic-bezier(0.3, 0, 0.1, 1) 1.5s backwards; }
+@keyframes panel-new { from { background-color: #fff0bd; } }
+.panel-new { animation: panel-new 1.4s ease-out 3.6s backwards; }
+@keyframes panel-queued { from, 90% { opacity: 1; } }
+.panel-queued { animation: panel-queued 3s linear backwards; }
+@keyframes panel-authorized { from { opacity: 0; transform: scale(0.8); } }
+.panel-authorized { display: inline-block; animation: panel-authorized 0.45s cubic-bezier(0.34, 1.5, 0.6, 1) 3s backwards; }
 
 /* Home, platforms: each column holds seven names (the six live platforms and the first again) and rolls one at a time. */
 .roller-name::before { content: attr(data-name) / ""; }
@@ -635,14 +644,6 @@ html {
 [data-reveal="wait"] .match-note { opacity: 0; transform: translateX(-34px); }
 [data-reveal="wait"] .match-coin { opacity: 0; transform: translateX(34px); }
 [data-reveal="wait"] .match-lens { opacity: 0; }
-
-/* The film lies back and stands up as it comes into view, where the browser can tie it to the scroll. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
-  @supports (animation-timeline: view()) {
-    @keyframes film-window { from { transform: rotateX(18deg) scale(0.94); } to { transform: none; } }
-    .film-window { transform-origin: 50% 0; animation: film-window linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-  }
-}
 
 /* Answers open and close with height, where the browser can animate it. */
 @supports (interpolate-size: allow-keywords) {
