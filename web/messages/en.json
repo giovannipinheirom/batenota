@@ -1185,6 +1185,11 @@
       "sell": {
         "title": "Sell as usual",
         "body": "The invoice is issued for every approved payment. If the platform sends the customer's email, they get the PDF and XML."
+      },
+      "art": {
+        "certificate": "A1 certificate",
+        "address": "Batenota address",
+        "platform": "Your platform's dashboard"
       }
     },
     "panel": {
@@ -1222,6 +1227,11 @@
           "source": "Kiwify",
           "amount": "R$ 1,200.00"
         }
+      },
+      "count": {
+        "authorized": "Authorized",
+        "queued": "Queued",
+        "pending": "Needs you"
       }
     },
     "after": {
@@ -1287,6 +1297,10 @@
           "reply": "That's the R$ 450.00 invoice, issued today. Do you confirm the cancellation?"
         }
       }
+    },
+    "photos": {
+      "photographer": "Photographer holding her camera in a studio",
+      "phone": "Woman smiling at her phone, next to a laptop"
     }
   },
   "Language": {

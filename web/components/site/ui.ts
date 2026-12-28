@@ -3,7 +3,7 @@
  * colors to these pages, header and footer without touching the dashboard.
  */
 const BUTTON =
-  "inline-flex min-h-12 items-center justify-center rounded-[10px] px-5.5 py-2 text-center text-[15px] font-semibold transition-[opacity,background-color,transform] active:scale-[0.98]";
+  "inline-flex min-h-12 items-center justify-center rounded-[10px] px-5.5 py-2 text-center text-[15px] font-semibold transition-[opacity,background-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0";
 
 export const BUTTON_GREEN = `${BUTTON} bg-accent text-white hover:opacity-90`;
 export const BUTTON_OUTLINE = `${BUTTON} border border-border-strong text-text hover:bg-text/[0.05]`;

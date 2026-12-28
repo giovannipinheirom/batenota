@@ -74,9 +74,9 @@ export function RecentNotes({ invoices, loading, failed }: { invoices: Invoice[]
   };
 
   return (
-    <section aria-labelledby="recent-title" className="dash-in dash-in-2 overflow-hidden rounded-[12px] border border-border bg-surface">
-      <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-5">
-        <h2 id="recent-title" className="text-[15px] font-medium text-text">{t("title")}</h2>
+    <section aria-labelledby="recent-title" className="dash-in dash-in-2 elevated overflow-hidden rounded-[20px] border border-border bg-surface">
+      <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-7">
+        <h2 id="recent-title" className="text-[16px] font-semibold text-text">{t("title")}</h2>
         <Link href="/app/invoices" className="inline-flex min-h-11 items-center text-[14px] text-text-2 hover:text-text">{t("viewAll")}</Link>
       </div>
       <div className="border-t border-border">
@@ -92,26 +92,28 @@ export function RecentNotes({ invoices, loading, failed }: { invoices: Invoice[]
             <table className="hidden w-full table-fixed text-left text-[14px] md:table">
               <thead>
                 <tr className="text-[13px] text-text-3">
-                  <th scope="col" className="w-[34%] py-2.5 pl-5 font-medium">{t("customer")}</th>
+                  <th scope="col" className="w-[34%] py-2.5 pl-7 font-medium">{t("customer")}</th>
                   <th scope="col" className="w-[25%] px-3 py-2.5 font-medium">{t("status")}</th>
                   <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("amount")}</th>
                   <th scope="col" className="px-3 py-2.5 font-medium">{t("when")}</th>
-                  <th scope="col" className="w-24 py-2.5 pr-5 text-right font-medium">{t("action")}</th>
+                  <th scope="col" className="w-24 py-2.5 pr-7 text-right font-medium">{t("action")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border border-t border-border">
-                {rows.map((invoice) => (
-                  <tr key={invoice.id}>
-                    <td className="py-2 pl-5">
-                      <Link href={invoiceHref(invoice)} className="flex min-h-11 min-w-0 flex-col justify-center hover:text-accent">
-                        <span className="truncate text-text">{name(invoice)}</span>
-                        {detail(invoice) && <span className="truncate text-[13px] text-text-3">{detail(invoice)}</span>}
+                {rows.map((invoice, index) => (
+                  <tr key={invoice.id} style={{ "--i": index } as React.CSSProperties} className="row-in transition-colors hover:bg-surface-alt">
+                    <td className="py-2.5 pl-7">
+                      <Link href={invoiceHref(invoice)} data-initial={name(invoice).trim().charAt(0).toUpperCase()} className="with-initial flex min-h-11 min-w-0 items-center gap-3.5">
+                        <span className="flex min-w-0 flex-col">
+                          <span className="truncate font-medium text-text">{name(invoice)}</span>
+                          {detail(invoice) && <span className="truncate text-[13px] text-text-3">{detail(invoice)}</span>}
+                        </span>
                       </Link>
                     </td>
                     <td className="px-3 py-2">{status(invoice)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-text">{currency.format(invoice.amount)}</td>
+                    <td className="px-3 py-2 text-right font-medium tabular-nums text-text">{currency.format(invoice.amount)}</td>
                     <td className="px-3 py-2 text-text-3">{timeAgo(invoice.createdAt, tc)}</td>
-                    <td className="py-2 pr-5 text-right">{action(invoice)}</td>
+                    <td className="py-2 pr-7 text-right">{action(invoice)}</td>
                   </tr>
                 ))}
               </tbody>

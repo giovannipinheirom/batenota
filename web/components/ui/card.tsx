@@ -8,13 +8,13 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const variantStyles: Record<CardVariant, string> = {
-  default: "border border-border bg-surface",
+  default: "elevated border border-border bg-surface",
   accent: "border border-accent-border bg-accent-surface",
 };
 
 function Card({ variant = "default", className, children, ...props }: CardProps) {
   return (
-    <div className={cn("rounded-[12px]", variantStyles[variant], className)} {...props}>
+    <div className={cn("rounded-[16px]", variantStyles[variant], className)} {...props}>
       {children}
     </div>
   );

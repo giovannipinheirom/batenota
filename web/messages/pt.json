@@ -1185,6 +1185,11 @@
       "sell": {
         "title": "Venda normalmente",
         "body": "A nota é emitida a cada pagamento aprovado. Se a plataforma informar o e-mail do cliente, ele recebe o PDF e o XML."
+      },
+      "art": {
+        "certificate": "Certificado A1",
+        "address": "Endereço da Batenota",
+        "platform": "Painel da sua plataforma"
       }
     },
     "panel": {
@@ -1222,6 +1227,11 @@
           "source": "Kiwify",
           "amount": "R$ 1.200,00"
         }
+      },
+      "count": {
+        "authorized": "Autorizadas",
+        "queued": "Na fila",
+        "pending": "Precisa de você"
       }
     },
     "after": {
@@ -1287,6 +1297,10 @@
           "reply": "É a nota de R$ 450,00, emitida hoje. Confirma o cancelamento?"
         }
       }
+    },
+    "photos": {
+      "photographer": "Fotógrafa segurando a câmera em um estúdio",
+      "phone": "Mulher sorri ao olhar o celular, ao lado do notebook"
     }
   },
   "Language": {

@@ -39,7 +39,7 @@ export function SiteHeader() {
           <BrandWordmark size={30} />
         </Link>
         <nav aria-label={t("label")} className="hidden items-center gap-5 lg:flex">
-          {links("whitespace-nowrap text-[16px] text-text-2 transition-colors hover:text-text")}
+          {links("nav-link whitespace-nowrap py-1 text-[16px] text-text-2 transition-colors hover:text-text")}
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
           <LocaleSwitcher />

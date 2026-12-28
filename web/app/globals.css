@@ -31,6 +31,8 @@
   /* As vias da nota: amarelo = bateu, rosa = não bateu. Sempre com a palavra escrita. */
   --via-amarela: #ffcf33;
   --via-rosa: #ffb3c7;
+  --shadow-card: 0 1px 2px rgb(17 21 59 / 0.04), 0 16px 32px -24px rgb(17 21 59 / 0.22);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -260,6 +262,8 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -397,7 +401,8 @@ html {
   }
 
   .surface {
-    @apply rounded-[12px] border border-border bg-surface;
+    @apply rounded-[16px] border border-border bg-surface;
+    box-shadow: var(--shadow-card);
   }
 
   .row-hover {
@@ -570,3 +575,117 @@ html {
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / var(--dente) 100% repeat-x;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / var(--dente) 100% repeat-x;
 }
+
+/* ------------------------------------------------------------------ */
+/*  Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+.elevated { box-shadow: var(--shadow-card); }
+
+@keyframes fade-in { from { opacity: 0; } }
+.fade-in { animation: fade-in 0.5s ease-out backwards; }
+.row-in > td { animation: fade-in 0.5s ease-out calc(0.2s + var(--i, 0) * 0.05s) backwards; }
+
+/* Home, first screen: the title rises, the slot prints the receipt, the coin lands on it. Plays once. */
+@keyframes line-up {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(70%); }
+  to { clip-path: inset(-20% -5% -25% -5%); transform: none; }
+}
+.line-up { animation: line-up 0.8s var(--ease-out-soft) calc(var(--i, 0) * 0.12s) backwards; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
+.hero-in { animation: hero-in 0.7s var(--ease-out-soft) calc(0.35s + var(--i, 0) * 0.08s) backwards; }
+@keyframes receipt-print {
+  0% { transform: translateY(-101%); }
+  22%, 30% { transform: translateY(-70%); }
+  50%, 58% { transform: translateY(-44%); }
+  76%, 82% { transform: translateY(-22%); }
+  100% { transform: none; }
+}
+.receipt-print { animation: receipt-print 1.7s ease-in-out 0.4s backwards; }
+@keyframes printer-light { 50% { opacity: 0.2; } }
+.printer-light { animation: printer-light 0.34s linear 0.4s 5; }
+@keyframes coin-land {
+  0% { opacity: 0; transform: translate(60px, -260px) rotate(-120deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  15% { opacity: 1; }
+  55% { transform: translate(8px, 0) rotate(-14deg) scale(1.06, 0.92); animation-timing-function: ease-out; }
+  75% { transform: translate(2px, -22px) rotate(4deg); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+.coin-land { animation: coin-land 0.85s linear 2s backwards; }
+@keyframes hero-moon { from { transform: scale(0.6); } }
+.hero-moon { animation: hero-moon 1.4s var(--ease-out-soft) backwards; }
+
+/* Entrances on scroll (components/site/reveal.tsx). The normal state is the final one; `wait` is the start. */
+.photo-print { transition: clip-path 1.1s var(--ease-out-soft) 0.15s; clip-path: inset(0); }
+[data-reveal="wait"] .photo-print { transition: none; clip-path: inset(0 0 100% 0); }
+.rise, .pop, .feed, .draw, .draw-down, .match-note, .match-coin, .match-lens {
+  transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.pop { transition-timing-function: ease-out, cubic-bezier(0.34, 1.5, 0.6, 1); transition-duration: 0.3s, 0.5s; }
+.feed { transition-duration: 1.1s; }
+.draw { transform-origin: left; }
+.draw-down { transform-origin: top; }
+.match-note, .match-coin { transition-duration: 0.9s; transition-delay: 0.1s; }
+.match-lens { transition: opacity 0.25s ease-out 0.75s; }
+[data-reveal="wait"] :is(.rise, .pop, .feed, .draw, .draw-down, .match-note, .match-coin, .match-lens) { transition: none; }
+[data-reveal="wait"] .rise { opacity: 0; transform: translateY(28px); }
+[data-reveal="wait"] .pop { opacity: 0; transform: scale(0.8); }
+[data-reveal="wait"] .feed { transform: translateY(100%); }
+[data-reveal="wait"] .draw { transform: scaleX(0); }
+[data-reveal="wait"] .draw-down { transform: scaleY(0); }
+[data-reveal="wait"] .match-note { opacity: 0; transform: translateX(-34px); }
+[data-reveal="wait"] .match-coin { opacity: 0; transform: translateX(34px); }
+[data-reveal="wait"] .match-lens { opacity: 0; }
+
+/* The sample dashboard lies back and stands up as it comes into view, where the browser can tie it to the scroll. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  @supports (animation-timeline: view()) {
+    @keyframes panel-tilt { from { transform: rotateX(18deg) scale(0.94); } to { transform: none; } }
+    .panel-tilt { transform-origin: 50% 0; animation: panel-tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes tick-in { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+.tick-in { animation: tick-in 0.45s cubic-bezier(0.34, 1.5, 0.6, 1) backwards; }
+@keyframes just-issued { from { background-color: #fff0bd; } to { background-color: transparent; } }
+.just-issued { animation: just-issued 2s ease-out; }
+
+.nav-link {
+  background: linear-gradient(var(--accent), var(--accent)) left 100% / 0 2px no-repeat;
+  transition: background-size 0.3s var(--ease-out-soft), color 0.15s;
+}
+.nav-link:hover, .nav-link:focus-visible { background-size: 100% 2px; }
+
+/* Answers open and close with height, where the browser can animate it. */
+@supports (interpolate-size: allow-keywords) {
+  .faq-item { interpolate-size: allow-keywords; }
+  .faq-item::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.35s var(--ease-out-soft), opacity 0.25s ease-out, content-visibility 0.35s allow-discrete; }
+  .faq-item[open]::details-content { height: auto; opacity: 1; }
+}
+
+/* Dashboard: marker of the current page in the menu. */
+.nav-marker {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: 10px;
+  background: var(--active);
+  transition: transform 0.35s var(--ease-out-soft);
+}
+.nav-marker[hidden] { display: none; }
+
+/* The first letter of the customer, as decoration: generated, so it is not part of the text. */
+.with-initial::before {
+  content: attr(data-initial) / "";
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-surface);
+  color: var(--accent);
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+tr:hover .with-initial::before { background: var(--accent); color: #fff; }

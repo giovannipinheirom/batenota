@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bot,
@@ -77,7 +77,7 @@ const navGroups: Array<{ label?: string; items: NavItem[] }> = [
 const navExtra: NavItem = { key: "Sidebar.nav.roadmap", href: "/app/roadmap", icon: Lightbulb };
 const navAdmin: NavItem = { key: "Sidebar.nav.admin", href: "/app/admin", icon: ShieldCheck };
 
-const ITEM = "group flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[8px] px-3 text-left text-[15px] transition-colors disabled:cursor-default disabled:opacity-60";
+const ITEM = "group relative flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[8px] px-3 text-left text-[15px] transition-colors disabled:cursor-default disabled:opacity-60";
 const IDLE = "text-text-2 hover:bg-hover hover:text-text";
 
 interface SidebarProps {
@@ -135,13 +135,26 @@ export function Sidebar({ activePath, open, onClose, closeButtonRef }: SidebarPr
     const active = isActive(href);
     return (
       <li key={href}>
-        <Link href={href} onClick={onClose} aria-current={active ? "page" : undefined} className={cn(ITEM, active ? "bg-active font-semibold text-text" : IDLE)}>
+        <Link href={href} onClick={onClose} aria-current={active ? "page" : undefined} className={cn(ITEM, active ? "font-semibold text-text" : IDLE)}>
           <Icon size={19} aria-hidden className={cn("flex-none transition-colors", active ? "text-accent" : "text-text-3 group-hover:text-text-2")} />
           <span className="min-w-0 truncate">{t(key)}</span>
         </Link>
       </li>
     );
   };
+
+  // Measured after every render: the items above the current one come and go with permissions and the plan.
+  const navRef = useRef<HTMLElement>(null);
+  const markerRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const marker = markerRef.current;
+    const current = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!marker) return;
+    marker.hidden = !current;
+    if (!current) return;
+    marker.style.height = `${current.offsetHeight}px`;
+    marker.style.transform = `translateY(${current.offsetTop}px)`;
+  });
 
   const extra = [navExtra, ...(isPlatformAdmin ? [navAdmin] : [])].filter(visible);
 
@@ -170,7 +183,9 @@ export function Sidebar({ activePath, open, onClose, closeButtonRef }: SidebarPr
         </button>
       </div>
 
-      <nav aria-label={t("Common.mainNavigation")} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+      <nav aria-label={t("Common.mainNavigation")} ref={navRef} className="relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+        {/* The marker of the current page slides from one item to the next. */}
+        <span ref={markerRef} aria-hidden className="nav-marker" />
         {navGroups.map((group) => {
           const items = group.items.filter(visible);
           if (items.length === 0) return null;

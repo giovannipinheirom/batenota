@@ -85,7 +85,7 @@ export default function OverviewPage() {
     return (
       <div className="flex flex-col gap-6">
         <Skeleton className="h-10 w-40" />
-        <Skeleton className="h-[180px]" />
+        <Skeleton className="h-[260px] rounded-[20px]!" />
         <span className="sr-only">{tc("loading")}</span>
       </div>
     );
@@ -152,7 +152,7 @@ export default function OverviewPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="dash-in flex items-center justify-between gap-4">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.03em] text-text sm:text-[32px]">{t("title")}</h1>
+        <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text sm:text-[40px]">{t("title")}</h1>
         {/* On phones and tablets the bottom bar already has "Nova nota". */}
         <div className="hidden flex-none lg:block">
           <NewInvoiceMenu triggerClassName="min-h-12 px-5 text-[15px]" />

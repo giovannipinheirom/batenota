@@ -10,11 +10,11 @@ import { BUTTON_YELLOW, CONTAINER, H2, LEAD, SIGNUP_HREF } from "@/components/si
  */
 
 /** Title, optional paragraph and actions on the left; anything on the right goes in `children` of the section. */
-export function SectionIntro({ id, title, lead, children, tone = "dark" }: { id: string; title: string; lead?: string; children?: ReactNode; tone?: "dark" | "paper" }) {
+export function SectionIntro({ id, title, lead, children, tone = "dark" }: { id: string; title: string; lead?: string; children?: ReactNode; tone?: "dark" | "paper" | "ink" }) {
   return (
     <div className="max-w-[720px]">
       <h2 id={id} className={H2}><NoBreakTerms text={title} /></h2>
-      {lead && <p className={cn(LEAD, "mt-5 max-w-[560px]", tone === "paper" ? "text-ink-2" : "text-text-2")}><NoBreakTerms text={lead} /></p>}
+      {lead && <p className={cn(LEAD, "mt-5 max-w-[560px]", tone === "paper" ? "text-ink-2" : tone === "ink" ? "text-white/80" : "text-text-2")}><NoBreakTerms text={lead} /></p>}
       {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
     </div>
   );
@@ -31,20 +31,23 @@ export function Section({ id, labelledBy, className, children }: { id?: string; 
 /** The yellow copy of the invoice: a band with a perforated bottom edge. */
 export function PaperSection({ id, labelledBy, children }: { id?: string; labelledBy: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className="picote scroll-mt-20 bg-paper px-6 pb-[128px] pt-[104px] text-ink">
+    <section id={id} aria-labelledby={labelledBy} className="picote relative z-10 scroll-mt-20 bg-paper px-6 pb-[128px] pt-[104px] text-ink">
       <div className={CONTAINER}>{children}</div>
     </section>
   );
 }
 
 /** The closing call of a page: blue band. */
-export function GreenCta({ title, lead, cta, href = SIGNUP_HREF }: { title: string; lead: string; cta: string; href?: string }) {
+export function GreenCta({ title, lead, cta, href = SIGNUP_HREF, art }: { title: string; lead: string; cta: string; href?: string; art?: ReactNode }) {
   return (
     <section aria-labelledby="site-cta" className="bg-accent px-6 py-[104px] text-white">
-      <div className={cn(CONTAINER, "flex flex-col items-start")}>
+      <div className={cn(CONTAINER, art && "grid items-center gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_auto]")}>
+        <div className="flex min-w-0 flex-col items-start">
         <h2 id="site-cta" className={cn(H2, "max-w-[720px]")}><NoBreakTerms text={title} /></h2>
         <p className={cn(LEAD, "mt-4")}><NoBreakTerms text={lead} /></p>
         <Link href={href} className={cn(BUTTON_YELLOW, "mt-8")} data-signup-bar="until">{cta}</Link>
+        </div>
+        {art}
       </div>
     </section>
   );

@@ -27,7 +27,7 @@ export function BottomBar({ pathname, menuOpen, onMenu }: { pathname: string; me
   const link = (href: string, label: string, Icon: LucideIcon, active: boolean) => (
     <li>
       <Link href={href} aria-current={active ? "page" : undefined} className={cn(ITEM, active ? "font-semibold text-text" : "text-text-2")}>
-        <Icon size={21} aria-hidden className={active ? "text-accent" : "text-text-3"} />
+        <span aria-hidden className={cn("flex h-7 w-11 items-center justify-center rounded-full transition-colors", active && "bg-active")}><Icon size={21} className={active ? "text-accent" : "text-text-3"} /></span>
         <span className="max-w-full truncate">{label}</span>
       </Link>
     </li>
@@ -52,7 +52,7 @@ export function BottomBar({ pathname, menuOpen, onMenu }: { pathname: string; me
           {canOpenPath("/app/customers", can) && link("/app/customers", t("customers"), Contact, inside("/app/customers"))}
           <li>
             <button type="button" aria-expanded={menuOpen} aria-controls="app-sidebar" onClick={onMenu} className={cn(ITEM, "text-text-2")}>
-              <Menu size={21} aria-hidden className="text-text-3" />
+              <span aria-hidden className="flex h-7 w-11 items-center justify-center"><Menu size={21} className="text-text-3" /></span>
               <span>{t("menu")}</span>
             </button>
           </li>
