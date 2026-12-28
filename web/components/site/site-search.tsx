@@ -32,7 +32,7 @@ export function SiteSearch({ items, labels }: { items: SearchItem[]; labels: Sea
 
   return (
     <>
-      <button type="button" aria-label={labels.open} onClick={() => dialog.current?.showModal()} className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full text-text transition-colors hover:bg-white">
+      <button type="button" aria-label={labels.open} onClick={() => dialog.current?.showModal()} className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full text-text transition-colors hover:bg-active">
         <Search aria-hidden size={20} strokeWidth={1.75} />
       </button>
       <dialog

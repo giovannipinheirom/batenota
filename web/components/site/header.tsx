@@ -22,7 +22,7 @@ const LINKS = [
   { key: "docs", path: "/docs" },
 ] as const;
 
-const PILL_ITEM = "flex min-h-10 items-center whitespace-nowrap rounded-full px-2.5 text-[16px] font-medium text-text-2 transition-colors hover:bg-active hover:text-text xl:px-4.5";
+const PILL_ITEM = "flex min-h-10 items-center whitespace-nowrap rounded-full px-2 text-[16px] font-medium text-text-2 transition-colors hover:bg-active hover:text-text xl:px-4.5";
 const PANEL_LINK = "block rounded-[12px] px-3.5 py-2.5 text-[16px] text-text-2 transition-colors hover:bg-active hover:text-text";
 const MOBILE_LINK = "border-t border-border py-3.5 text-[16px]";
 
@@ -49,18 +49,19 @@ export function SiteHeader() {
     items.map((item) => <Link key={item.href} href={item.href} className={className}>{item.title}</Link>);
   const actions = (
     <>
-      {!DEMO && <Link href={LOGIN_HREF} className={cn(BUTTON_OUTLINE, "whitespace-nowrap max-xl:px-3.5")}>{t("signIn")}</Link>}
-      <Link href={SIGNUP_HREF} className={cn(BUTTON_GREEN, "whitespace-nowrap max-xl:px-3.5")}>{t("startFree")}</Link>
+      {!DEMO && <Link href={LOGIN_HREF} className={cn(BUTTON_OUTLINE, "whitespace-nowrap rounded-full max-xl:px-3.5")}>{t("signIn")}</Link>}
+      <Link href={SIGNUP_HREF} className={cn(BUTTON_GREEN, "whitespace-nowrap rounded-full max-xl:px-3.5")}>{t("startFree")}</Link>
     </>
   );
 
   return (
-    <header className="site-ui sticky top-0 z-50 bg-[rgba(238,240,251,0.95)] px-6 py-3 text-text backdrop-blur-md">
-      <div className={cn(CONTAINER, "flex min-h-14 items-center justify-between gap-3")}>
+    // Only the capsule floats over the page: around it the header is transparent and lets clicks through.
+    <header className="site-ui pointer-events-none sticky top-0 z-50 px-3 pt-3 text-text sm:px-6">
+      <div className={cn(CONTAINER, "pointer-events-auto relative flex min-h-17 max-w-[1168px] items-center justify-between gap-3 rounded-full border border-border bg-white py-2 pl-5 pr-2.5 xl:pl-6 shadow-[0_14px_34px_-12px_rgba(17,21,59,0.35)]")}>
         <Link href={`/${locale}`} aria-label={t("home")} className="flex-none">
           <BrandWordmark size={30} />
         </Link>
-        <nav aria-label={t("label")} className="hidden items-center rounded-full border border-border bg-white p-1.5 shadow-[0_6px_18px_-6px_rgba(17,21,59,0.18)] lg:flex">
+        <nav aria-label={t("label")} className="hidden items-center lg:flex">
           <NavMenu label={t("product")} className={PILL_ITEM}>{list(product, PANEL_LINK)}</NavMenu>
           <NavMenu label={t("integrations")} className={PILL_ITEM}>{list(integrations, PANEL_LINK)}</NavMenu>
           {list(links, PILL_ITEM)}
