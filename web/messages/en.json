@@ -1297,6 +1297,10 @@
           "reply": "That's the R$ 450.00 invoice, issued today. Do you confirm the cancellation?"
         }
       }
+    },
+    "photos": {
+      "photographer": "Photographer holding her camera in a studio",
+      "phone": "Woman smiling at her phone, next to a laptop"
     }
   },
   "Language": {

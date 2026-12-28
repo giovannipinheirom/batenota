@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NextIntlClientProvider, useLocale, useMessages, useTranslations } from "next-intl";
+import { Check } from "lucide-react";
 import { LivePanel } from "@/components/home/live-panel";
 import { StepArt } from "@/components/home/step-art";
 import { GreenCta, PaperSection, Section, SectionIntro } from "@/components/site/blocks";
@@ -82,7 +84,11 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
         <PlatformStrip />
 
         <Section id="como-funciona" labelledBy="home-steps">
-          <Reveal><div className="rise"><SectionIntro id="home-steps" title={t("steps.title")} /></div></Reveal>
+          <Reveal className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+            <div className="rise"><SectionIntro id="home-steps" title={t("steps.title")} /></div>
+            {/* Stock photos: an illustration, never shown as customers. Sources in docs/fotos.md. */}
+            <Image src="/fotos/fotografa.jpg" alt={t("photos.photographer")} width={1400} height={1008} sizes="(min-width: 1024px) 528px, 100vw" className="photo-print picote h-auto w-full rounded-t-[18px]" />
+          </Reveal>
           <Reveal className="mt-14">
             <ol className="grid gap-x-8 gap-y-14 md:grid-cols-3">
               {STEPS.map((key, index) => (
@@ -111,9 +117,18 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
                 </div>
               ))}
             </div>
-            <div className="rise flex flex-wrap content-start gap-3" style={order(2)}>
-              <Link href={SIGNUP_HREF} className={BUTTON_INK}>{t("start")}</Link>
-              <Link href={`/${locale}/integrations`} className={BUTTON_INK_OUTLINE}>{t("after.integrations")}</Link>
+            <div>
+              <div className="rise flex flex-wrap gap-3" style={order(2)}>
+                <Link href={SIGNUP_HREF} className={BUTTON_INK}>{t("start")}</Link>
+                <Link href={`/${locale}/integrations`} className={BUTTON_INK_OUTLINE}>{t("after.integrations")}</Link>
+              </div>
+              <div className="relative mt-10">
+                <Image src="/fotos/venda-no-celular.jpg" alt={t("photos.phone")} width={1200} height={944} sizes="(min-width: 1024px) 422px, 100vw" className="rise h-auto w-full rounded-[18px]" style={order(3)} />
+                <p aria-hidden className="pop absolute -bottom-5 right-5 flex items-center gap-2.5 rounded-[12px] bg-white px-4 py-3 text-[16px] font-semibold text-ink shadow-[0_16px_32px_-12px_rgba(17,21,59,0.5)]" style={order(9)}>
+                  <span className="flex size-6 items-center justify-center rounded-full bg-via-amarela"><Check size={15} strokeWidth={3} /></span>
+                  {t("receipt.issued")}
+                </p>
+              </div>
             </div>
           </Reveal>
         </PaperSection>
