@@ -61,7 +61,7 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
     <div className="site-ui min-h-screen bg-bg font-sans text-text">
       <SiteHeader />
       <main>
-        <section className="picote relative -mt-20 overflow-hidden bg-accent px-6 pb-24 pt-[136px] text-white lg:pb-32 lg:pt-[156px]">
+        <section className="moves-on-load picote relative -mt-20 overflow-hidden bg-accent px-6 pb-24 pt-[136px] text-white lg:pb-32 lg:pt-[156px]">
           {/* The coin of the logo, very large, a shade darker than the ground. */}
           <span aria-hidden className="hero-moon absolute -right-[12vw] -top-[18vw] size-[62vw] rounded-full bg-[#1e2b9f] max-lg:top-[46%] max-lg:size-[120vw]" />
           <div className={cn(CONTAINER, "relative grid items-center gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]")}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * Plays the entrance of what is inside (`rise`, `draw`, `pop`... in globals.css) when it scrolls into view. The page is
@@ -26,5 +27,5 @@ export function Reveal({ children, className }: { children: ReactNode; className
     };
   }, []);
 
-  return <div ref={ref} className={className}>{children}</div>;
+  return <div ref={ref} className={cn("moves-on-load", className)}>{children}</div>;
 }
