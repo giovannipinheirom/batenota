@@ -1176,13 +1176,12 @@
       "label": "Example of a sale",
       "sale": "Sale approved",
       "product": "Photography course",
-      "amount": "R$ 497,00",
+      "amount": "R$ 497.00",
       "issued": "Invoice issued",
       "number": "NFS-e no. 128",
       "sent": "Customer notified",
       "files": "PDF and XML",
-      "match": "Matched",
-      "year": "Billed this year"
+      "match": "Matched"
     },
     "steps": {
       "title": "Issuing invoices is now the easy part.",
@@ -1207,13 +1206,7 @@
     "panel": {
       "title": "Know how much you have billed.",
       "lead": "Batenota adds up your invoices of the year and compares them with the MEI limit. No spreadsheet needed.",
-      "window": "December invoices",
       "tag": "Example",
-      "status": {
-        "authorized": "Authorized",
-        "queued": "Queued",
-        "pending": "Missing data"
-      },
       "rows": {
         "course": {
           "service": "Photography course",
@@ -1240,12 +1233,6 @@
           "amount": "R$ 1,200.00"
         }
       },
-      "count": {
-        "authorized": "Authorized",
-        "queued": "Queued",
-        "pending": "Needs you"
-      },
-      "list": "And every invoice with its status in sight.",
       "meter": {
         "title": "Billed this year",
         "status": "Within the MEI limit",
@@ -1329,7 +1316,8 @@
     },
     "photos": {
       "laptop": "Woman smiling while using her laptop at her work desk",
-      "phone": "Woman smiling at her phone, next to a laptop"
+      "phone": "Woman smiling at her phone, next to a laptop",
+      "notice": "Man smiling at his phone, sitting at his work desk"
     },
     "ways": {
       "title": "Your way.",
@@ -1362,6 +1350,110 @@
         },
         "ask": "Issue an invoice of R$ 450 for consulting to Padaria Estrela.",
         "reply": "Invoice of R$ 450.00 for Padaria Estrela. Shall I issue it?"
+      }
+    },
+    "film": {
+      "label": "Batenota at work",
+      "play": "Play demonstration",
+      "pause": "Pause demonstration",
+      "sample": "Demonstration with sample data.",
+      "chapters": {
+        "sale": "The sale arrives",
+        "note": "The customer gets it",
+        "manual": "You issue on the spot",
+        "year": "The year under control"
+      },
+      "nav": {
+        "home": "Home",
+        "notes": "Invoices",
+        "customers": "Customers",
+        "companies": "Companies",
+        "integrations": "Integrations"
+      },
+      "queued": "Queued",
+      "authorized": "Authorized",
+      "toast": {
+        "title": "Sale approved",
+        "body": "Hotmart, R$ 497.00"
+      },
+      "home": {
+        "title": "Home",
+        "month": "December invoices",
+        "authorized": "authorized"
+      },
+      "rows": {
+        "new": {
+          "service": "Photography course",
+          "customer": "Maria Souza",
+          "source": "Hotmart",
+          "amount": "R$ 497.00"
+        },
+        "consulting": {
+          "service": "Consulting",
+          "customer": "Padaria Aurora",
+          "source": "Woovi",
+          "amount": "R$ 450.00"
+        },
+        "subscription": {
+          "service": "Monthly subscription",
+          "customer": "João Lima",
+          "source": "Stripe",
+          "amount": "R$ 89.00"
+        },
+        "workshop": {
+          "service": "Video workshop",
+          "customer": "Escola Prado",
+          "source": "Kiwify",
+          "amount": "R$ 2,100.00"
+        },
+        "mentoring": {
+          "service": "Mentoring",
+          "customer": "Carla Mendes",
+          "source": "PushinPay",
+          "amount": "R$ 1,200.00"
+        }
+      },
+      "note": {
+        "title": "NFS-e no. 128",
+        "new": "New invoice",
+        "amount": "Invoice amount",
+        "service": "Service",
+        "customer": "Customer",
+        "source": "Sold on",
+        "steps": {
+          "1": {
+            "title": "Sale paid",
+            "body": "Notice received from Hotmart"
+          },
+          "2": {
+            "title": "Invoice authorized",
+            "body": "PDF and XML ready"
+          },
+          "3": {
+            "title": "Customer notified",
+            "body": "Invoice sent by email"
+          }
+        }
+      },
+      "form": {
+        "title": "New invoice",
+        "taxId": "CPF or CNPJ",
+        "customer": "Customer",
+        "service": "Service",
+        "amount": "Amount",
+        "issue": "Issue invoice",
+        "done": "Invoice issued",
+        "doneBody": "Padaria Aurora, R$ 450.00"
+      },
+      "year": {
+        "title": "Estúdio Exemplo, MEI",
+        "label": "Billed this year",
+        "total": "R$ 48,600.00",
+        "within": "Within the MEI limit",
+        "issued": "Invoices issued by Batenota",
+        "issuedTotal": "R$ 44,100.00",
+        "manual": "Entered by you",
+        "manualTotal": "R$ 4,500.00"
       }
     }
   },
