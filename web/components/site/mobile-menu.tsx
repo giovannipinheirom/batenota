@@ -25,7 +25,7 @@ export function MobileMenu({ openLabel, closeLabel, children }: { openLabel: str
         aria-controls="site-menu"
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpenOn(open ? null : (pathname ?? ""))}
-        className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[6px] border border-border-strong"
+        className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border border-border bg-white shadow-[0_6px_18px_-6px_rgba(17,21,59,0.18)]"
       >
         <span aria-hidden className={cn("h-[1.5px] w-5 bg-text transition-transform", open && "translate-y-[3.75px] rotate-45")} />
         <span aria-hidden className={cn("h-[1.5px] w-5 bg-text transition-transform", open && "-translate-y-[3.75px] -rotate-45")} />
@@ -36,7 +36,7 @@ export function MobileMenu({ openLabel, closeLabel, children }: { openLabel: str
         onClick={(event) => {
           if ((event.target as Element).closest("a")) setOpenOn(null);
         }}
-        className="absolute left-0 right-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-b border-border bg-bg px-6 pb-6"
+        className="absolute left-0 right-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-b border-border bg-[#eef0fb] px-6 pb-6"
       >
         {children}
       </div>

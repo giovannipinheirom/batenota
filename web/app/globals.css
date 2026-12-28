@@ -666,12 +666,6 @@ html {
 @keyframes just-issued { from { background-color: #fff0bd; } to { background-color: transparent; } }
 .just-issued { animation: just-issued 2s ease-out; }
 
-.nav-link {
-  background: linear-gradient(var(--accent), var(--accent)) left 100% / 0 2px no-repeat;
-  transition: background-size 0.3s var(--ease-out-soft), color 0.15s;
-}
-.nav-link:hover, .nav-link:focus-visible { background-size: 100% 2px; }
-
 /* Answers open and close with height, where the browser can animate it. */
 @supports (interpolate-size: allow-keywords) {
   .faq-item { interpolate-size: allow-keywords; }
