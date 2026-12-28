@@ -14,7 +14,7 @@ describe("demonstration", () => {
     for (const method of ["POST", "PUT", "PATCH", "DELETE"]) expect(demoResponse("invoices", method, new URLSearchParams()).status).toBe(403);
   });
   it("answers the main screens, on routes the proxy allows", async () => {
-    for (const route of ["auth/session", "companies", "companies/c1", "invoices", "invoices/overview", "invoices/n1", "integrations/providers", "integrations/connections", "auth/members"]) {
+    for (const route of ["auth/session", "companies", "companies/c1", "companies/c1/mei-limit", "invoices", "invoices/overview", "invoices/n1", "integrations/providers", "integrations/connections", "auth/members"]) {
       expect((await get(route)).status, route).toBe(200);
       expect(proxyRoutes.some(([pattern, methods]) => pattern.test(route) && methods.includes("GET")), route).toBe(true);
     }

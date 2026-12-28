@@ -1155,11 +1155,11 @@
   "Home": {
     "start": "Criar conta",
     "hero": {
-      "titleFirst": "Vendeu?",
-      "titleRest": "A nota já saiu.",
-      "lead": "A Batenota emite a nota de cada pagamento aprovado e envia ao seu cliente. Para MEI e empresas do Simples Nacional.",
+      "titleFirst": "Nota fácil.",
+      "titleRest": "Faturamento sob controle.",
+      "lead": "Emita pelo painel ou deixe a nota sair sozinha a cada venda paga. Se você é MEI, veja quanto já faturou no ano e quanto ainda cabe no limite.",
       "how": "Ver como funciona",
-      "note": "Para emitir, a empresa precisa de um certificado digital A1."
+      "note": "Para MEI e empresas do Simples Nacional. É preciso ter um certificado digital A1."
     },
     "receipt": {
       "label": "Exemplo de uma venda",
@@ -1170,12 +1170,13 @@
       "number": "NFS-e nº 128",
       "sent": "Cliente avisado",
       "files": "PDF e XML",
-      "match": "Bateu"
+      "match": "Bateu",
+      "year": "Faturado no ano"
     },
     "steps": {
-      "title": "Três passos e você esquece da nota.",
+      "title": "Emitir nota virou a parte fácil.",
       "company": {
-        "title": "Cadastre a empresa",
+        "title": "Cadastre uma vez",
         "body": "Informe o CNPJ e envie o certificado digital A1. Os dados públicos vêm preenchidos."
       },
       "connect": {
@@ -1183,8 +1184,8 @@
         "body": "Copie o endereço que a Batenota mostra e cole no painel da sua plataforma. Na PushinPay, ele vai junto de cada cobrança."
       },
       "sell": {
-        "title": "Venda normalmente",
-        "body": "A nota é emitida a cada pagamento aprovado. Se a plataforma informar o e-mail do cliente, ele recebe o PDF e o XML."
+        "title": "Deixe a nota sair",
+        "body": "Cada pagamento aprovado vira nota. Vendeu por fora? Emita pelo painel ou repita uma nota que você já fez."
       },
       "art": {
         "certificate": "Certificado A1",
@@ -1193,8 +1194,8 @@
       }
     },
     "panel": {
-      "title": "Tudo em um painel só.",
-      "lead": "Veja o que saiu, o que está na fila e o que precisa de você.",
+      "title": "Saiba quanto você faturou.",
+      "lead": "A Batenota soma suas notas do ano e compara com o limite do MEI. Você acompanha sem planilha.",
       "window": "Notas de dezembro",
       "tag": "Exemplo",
       "status": {
@@ -1232,6 +1233,27 @@
         "authorized": "Autorizadas",
         "queued": "Na fila",
         "pending": "Precisa de você"
+      },
+      "list": "E cada nota com a situação à vista.",
+      "meter": {
+        "title": "Faturado no ano",
+        "status": "Dentro do limite do MEI",
+        "issued": "Notas emitidas pela Batenota",
+        "manual": "Informado por você"
+      },
+      "points": {
+        "alert": {
+          "title": "Aviso antes de passar",
+          "body": "Você recebe um e-mail quando chega a 80% do limite do MEI e outro se passar dele."
+        },
+        "outside": {
+          "title": "O que veio de fora também conta",
+          "body": "Emitiu nota em outro sistema? Digite o valor e o total do ano fica completo."
+        },
+        "month": {
+          "title": "O mês pronto para o contador",
+          "body": "Ligue o envio e, no dia 1, o contador recebe um link com XML, PDF e resumo do mês anterior. Em qualquer regime."
+        }
       }
     },
     "after": {
@@ -1245,17 +1267,13 @@
         "title": "Faltou o CPF do comprador",
         "body": "A venda espera em Vendas pendentes. Você completa o dado e a nota sai."
       },
-      "accountant": {
-        "title": "O contador pediu as notas",
-        "body": "Ligue o envio ao contador e, no dia 1, ele recebe um link com XML, PDF e resumo do mês anterior."
-      },
       "companies": {
         "title": "Você tem mais de um CNPJ",
         "body": "Cadastre cada empresa com o certificado e as notas dela, na mesma conta."
       }
     },
     "closing": {
-      "title": "Sua próxima venda já pode sair com nota.",
+      "title": "Comece pela próxima nota.",
       "lead": "Cadastre a empresa e emita uma nota de teste, sem valor fiscal."
     },
     "demos": {
@@ -4030,6 +4048,11 @@
         "q": "Preciso saber programar?",
         "a": "Não. Você pode usar o painel, conectar sua plataforma de vendas ou pedir a nota para a sua IA.",
         "link": "Ver como conectar"
+      },
+      "revenue": {
+        "q": "A Batenota controla meu faturamento?",
+        "a": "Para MEI, sim: ela soma as notas do ano, mostra quanto falta para o limite e avisa por e-mail quando você chega perto. No Simples Nacional, você acompanha as notas e o contador pode receber o resumo de cada mês. Ela não consulta sua conta bancária.",
+        "link": "Ver a documentação"
       }
     }
   },
