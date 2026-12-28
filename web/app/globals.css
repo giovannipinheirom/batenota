@@ -587,6 +587,9 @@ html {
 .row-in > td { animation: fade-in 0.5s ease-out calc(0.2s + var(--i, 0) * 0.05s) backwards; }
 
 /* Home, first screen: the title rises and, in the panel, a sale arrives and its note is authorized. Plays once. */
+/* On reload the browser finds the scroll position again by a piece of the page. A piece caught mid-animation is out of
+   place and the page would land lower at every reload, so what moves on load is never that piece. */
+.moves-on-load { overflow-anchor: none; }
 @keyframes line-up {
   from { clip-path: inset(0 0 100% 0); transform: translateY(70%); }
   to { clip-path: inset(-20% -5% -25% -5%); transform: none; }
