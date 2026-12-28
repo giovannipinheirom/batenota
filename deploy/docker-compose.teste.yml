@@ -1,0 +1,44 @@
+# Teste no próprio computador: notas simuladas (sem certificado e sem falar com o governo),
+# cadastro aberto e e-mails numa caixa de entrada local em http://localhost:8025. Não use em produção.
+# Uso: ABRIR-BATENOTA.bat no Windows, ou some este arquivo ao docker-compose.yml e ao docker-compose.local.yml.
+name: batenota-teste
+
+x-teste: &teste
+  AUTH_SIGNUP_MODE: open
+  NFSE_TEST_PROVIDER: fake
+  NFE_TEST_PROVIDER: fake
+  PORTAL_PROBE_ENABLED: 'false'
+  EMAIL_PROVIDER: resend
+  RESEND_API_KEY: re_local
+  RESEND_BASE_URL: http://caixa-de-entrada:8025
+  RTC_CALCULATOR_URL: ''
+
+services:
+  api:
+    environment: *teste
+    depends_on: !override
+      migrations: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      s3: { condition: service_healthy }
+      caixa-de-entrada: { condition: service_started }
+  worker:
+    environment: *teste
+    depends_on: !override
+      migrations: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      s3: { condition: service_healthy }
+      caixa-de-entrada: { condition: service_started }
+
+  # A calculadora de tributos demora para montar e a nota simulada não precisa dela.
+  rtc-calculator:
+    profiles: [calculadora]
+
+  caixa-de-entrada:
+    image: node:24-alpine
+    command: ['node', '/app/caixa-de-entrada.mjs']
+    volumes:
+      - ./teste/caixa-de-entrada.mjs:/app/caixa-de-entrada.mjs:ro
+    ports:
+      - '127.0.0.1:8025:8025'
+    init: true
+    restart: unless-stopped

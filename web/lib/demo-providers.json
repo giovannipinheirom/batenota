@@ -1,0 +1,197 @@
+[
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "version": "1",
+    "credentialFields": [
+      {
+        "key": "apiKey",
+        "label": "Chave restrita do Stripe (rk_..., só leitura). Não use a chave secreta (sk_)",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "key": "webhookSigningSecret",
+        "label": "Segredo de assinatura do webhook (whsec_...)",
+        "secret": true,
+        "optional": true,
+        "afterUrl": true
+      },
+      {
+        "key": "webhookSecret",
+        "label": "Webhook secret",
+        "secret": true,
+        "generate": true,
+        "inWebhookUrl": true
+      }
+    ],
+    "webhookInstructions": {
+      "pt": "Passo 1 (opcional): no Stripe, em Desenvolvedores > Chaves de API, crie uma chave restrita (rk_) só de leitura, com leitura em Charges, Customers, Checkout Sessions e Invoices, e cole em \"Chave restrita\". Não use a chave secreta (sk_). A Batenota só consulta CPF/CNPJ, e-mail e itens da venda; não consegue cobrar, estornar nem alterar nada. Sem a chave, vendas sem CPF/CNPJ vão para \"Vendas pendentes\". Passo 2: copie o endereço do webhook mostrado aqui. Passo 3: no Stripe, em Desenvolvedores > Webhooks, adicione um endpoint com esse endereço e os eventos charge.succeeded, charge.refunded e charge.dispute.created. Passo 4: o Stripe mostra o segredo de assinatura (whsec_...) do endpoint; copie e cole aqui para ativar. Para a nota sair completa, ligue \"Coletar CPF/CNPJ\" (tax_id_collection) no Checkout.",
+      "en": "Step 1 (optional): in Stripe, under Developers > API keys, create a read-only restricted key (rk_) with read access to Charges, Customers, Checkout Sessions and Invoices and paste it in \"Restricted key\". Do not use the secret key (sk_). Batenota only looks up the tax ID, e-mail and sale items; it cannot charge, refund or change anything. Without the key, sales missing a tax ID go to \"Pending sales\". Step 2: copy the webhook address shown here. Step 3: in Stripe, under Developers > Webhooks, add an endpoint with that address and the events charge.succeeded, charge.refunded and charge.dispute.created. Step 4: Stripe shows the endpoint signing secret (whsec_...); copy it and paste it here to activate. For a complete invoice, turn on tax ID collection (tax_id_collection) in Checkout."
+    },
+    "webhookEvents": [
+      "charge.succeeded",
+      "charge.refunded",
+      "charge.dispute.created"
+    ],
+    "supportedFlows": [
+      "charge"
+    ]
+  },
+  {
+    "id": "hotmart",
+    "name": "Hotmart",
+    "version": "1",
+    "credentialFields": [
+      {
+        "key": "hottok",
+        "label": "Hottok da Hotmart (token do webhook)",
+        "secret": true
+      },
+      {
+        "key": "webhookSecret",
+        "label": "Webhook secret",
+        "secret": true,
+        "generate": true,
+        "inWebhookUrl": true
+      },
+      {
+        "key": "invoiceValue",
+        "label": "Valor da nota",
+        "secret": false,
+        "optional": true,
+        "options": [
+          "total",
+          "mine"
+        ]
+      }
+    ],
+    "webhookInstructions": {
+      "pt": "Passo 1: na Hotmart, vá em Ferramentas > Webhook (API e Notificações), cadastre o endereço do webhook para todos os produtos e marque os eventos: compra aprovada, compra completa, reembolso, chargeback e protesto. Passo 2: copie o seu hottok (na mesma tela) e cole no campo \"Hottok\". Passo 3: envie um teste pela Hotmart. Atenção: o CPF/CNPJ do comprador só chega se o checkout pedir esse dado; sem ele a venda vai para \"completar dados\".",
+      "en": "Step 1: in Hotmart, go to Tools > Webhook (API and Notifications), add the webhook address for all products and select the events: purchase approved, purchase complete, refund, chargeback and protest. Step 2: copy your hottok (same screen) and paste it in the \"Hottok\" field. Step 3: send a test from Hotmart. Note: the buyer tax ID only arrives if the checkout asks for it; without it the sale goes to \"complete data\"."
+    },
+    "supportedFlows": [
+      "purchase"
+    ]
+  },
+  {
+    "id": "kiwify",
+    "name": "Kiwify",
+    "version": "1",
+    "credentialFields": [
+      {
+        "key": "token",
+        "label": "Token do webhook (o mesmo que você digitar na Kiwify)",
+        "secret": true
+      },
+      {
+        "key": "webhookSecret",
+        "label": "Webhook secret",
+        "secret": true,
+        "generate": true,
+        "inWebhookUrl": true
+      },
+      {
+        "key": "invoiceValue",
+        "label": "Valor da nota",
+        "secret": false,
+        "optional": true,
+        "options": [
+          "total",
+          "mine"
+        ]
+      }
+    ],
+    "webhookInstructions": {
+      "pt": "Na Kiwify, passo 1: abra Apps > Webhooks e crie um webhook com o endereço acima, escolhendo os produtos. Não inclua vendas de afiliados nem de coprodução: a nota é só das suas vendas. Passo 2: escolha um token (longo e aleatório), cole o mesmo token aqui na Batenota e marque os eventos Compra aprovada, Compra reembolsada e Chargeback. Passo 3: use \"Testar Webhook\" para conferir. A Kiwify não tem modo de teste: o teste manda dados fictícios, então faça-o numa conexão de teste da Batenota.",
+      "en": "In Kiwify, step 1: open Apps > Webhooks and create a webhook with the address above, choosing the products. Do not include affiliate or co-production sales: the invoice covers your own sales only. Step 2: pick a token (long and random), paste the same token in Batenota and tick the events Approved purchase, Refunded purchase and Chargeback. Step 3: use \"Test Webhook\" to check. Kiwify has no test mode: the test sends fake data, so run it on a Batenota test connection."
+    },
+    "supportedFlows": [
+      "order"
+    ]
+  },
+  {
+    "id": "woovi",
+    "name": "Woovi",
+    "version": "1",
+    "credentialFields": [
+      {
+        "key": "webhookToken",
+        "label": "Token do webhook (cabeçalho Authorization)",
+        "secret": true,
+        "generate": true,
+        "revealOnce": true
+      },
+      {
+        "key": "appId",
+        "label": "AppID da Woovi (opcional, só para ler o pagador)",
+        "secret": true,
+        "optional": true
+      }
+    ],
+    "webhookInstructions": {
+      "pt": "Na Woovi, crie um webhook com a URL desta conexão e os eventos Cobrança paga (OPENPIX:CHARGE_COMPLETED) e, se você usa Pix Automático (assinaturas), Parcela do Pix Automático paga (PIX_AUTOMATIC_COBR_COMPLETED); para cancelar a nota quando houver reembolso, marque também PIX_TRANSACTION_REFUND_SENT_CONFIRMED. Em Cabeçalhos HTTP, adicione o cabeçalho Authorization e cole o token mostrado aqui no campo Valor. Opcional: a parcela do Pix Automático chega sem o pagador; para a Batenota ler o CPF/CNPJ dele na API da Woovi, crie um AppID na área de aplicações da Woovi (API/Plugins) e cole no campo AppID. Ele só é usado para ler o pagador do Pix; sem ele, a venda espera os dados uma vez e a Batenota lembra o cliente da assinatura.",
+      "en": "In Woovi, create a webhook with this connection URL and the paid charge event (OPENPIX:CHARGE_COMPLETED) and, if you use Pix Automático (subscriptions), the paid installment event (PIX_AUTOMATIC_COBR_COMPLETED); to cancel the invoice on a refund, also select PIX_TRANSACTION_REFUND_SENT_CONFIRMED. Under HTTP headers, add an Authorization header and paste the token shown here in the Value field. Optional: a Pix Automático installment arrives without the payer; for Batenota to read their CPF/CNPJ from the Woovi API, create an AppID in the Woovi applications area (API/Plugins) and paste it in the AppID field. It is only used to read the Pix payer; without it, the sale waits for the details once and Batenota remembers the subscription customer."
+    },
+    "supportedFlows": [
+      "pix-charge"
+    ]
+  },
+  {
+    "id": "abacatepay",
+    "name": "AbacatePay",
+    "version": "1",
+    "credentialFields": [
+      {
+        "key": "apiKey",
+        "label": "Chave de API da AbacatePay (com CUSTOMER:READ e PRODUCT:READ)",
+        "secret": true
+      },
+      {
+        "key": "webhookSecret",
+        "label": "Webhook secret",
+        "secret": true,
+        "generate": true,
+        "inWebhookUrl": true
+      }
+    ],
+    "webhookInstructions": {
+      "pt": "Na AbacatePay, crie um webhook (menu Integração). Cole o endereço do webhook na URL e o Secret no campo Secret. Marque os eventos checkout.completed e transparent.completed (e, para cancelar a nota quando houver reembolso ou contestação, também checkout.refunded, transparent.refunded, checkout.disputed e transparent.disputed) e salve.",
+      "en": "In AbacatePay, create a webhook (Integration menu). Paste the webhook address in the URL field and the Secret in the Secret field. Select the checkout.completed and transparent.completed events (and, to cancel the invoice on a refund or dispute, also checkout.refunded, transparent.refunded, checkout.disputed and transparent.disputed) and save."
+    },
+    "supportedFlows": [
+      "checkout",
+      "transparent"
+    ]
+  },
+  {
+    "id": "pushinpay",
+    "name": "PushinPay",
+    "version": "1",
+    "credentialFields": [
+      {
+        "key": "webhookSecret",
+        "label": "Segredo do webhook",
+        "secret": true,
+        "generate": true,
+        "inWebhookUrl": true
+      },
+      {
+        "key": "webhookToken",
+        "label": "Token do webhook (cabeçalho x-corvo-token)",
+        "secret": true,
+        "generate": true,
+        "revealOnce": true
+      }
+    ],
+    "webhookInstructions": {
+      "pt": "1) Copie o endereço do webhook da Batenota e envie-o como webhook_url ao criar cada cobrança no seu sistema (Pix, boleto ou recorrente). 2) No painel da PushinPay, configure o cabeçalho personalizado x-corvo-token com o token mostrado aqui. 3) Envie um teste. A PushinPay não informa o e-mail do comprador, então a nota não é enviada ao cliente automaticamente.",
+      "en": "1) Copy the Batenota webhook address and pass it as webhook_url when creating each charge in your system (Pix, boleto or recurring). 2) In the PushinPay panel, set the custom header x-corvo-token to the token shown here. 3) Send a test. PushinPay does not send the buyer's email, so the invoice is not emailed to the customer automatically."
+    },
+    "supportedFlows": [
+      "pix",
+      "boleto",
+      "pix-recurring"
+    ]
+  }
+]

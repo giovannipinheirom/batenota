@@ -1,0 +1,572 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #eef0fb;
+  --surface: #ffffff;
+  --surface-alt: #f7f8fe;
+  --border: #d9ddf2;
+  --border-soft: #e4e7f6;
+  --border-strong: #aeb6de;
+  --text: #11153b;
+  --text-2: #3a4068;
+  --text-3: #4d5380;
+  --text-4: #565c88;
+  --text-5: #5f658f;
+  --accent: #2433b5;
+  --accent-surface: #e2e6fb;
+  --accent-border: #a9b3ec;
+  --warn: #7a5200;
+  --danger: #a8123d;
+  --info: #2433b5;
+  --hover: #e4e8f9;
+  --active: #d9dff7;
+  --track: #d9ddf2;
+  --ok: #2433b5;
+  --danger-surface: #ffe6ec;
+  --danger-border: #ffb3c7;
+  --paper: #ffcf33;
+  --paper-edge: #e5b41a;
+  --ink: #11153b;
+  --ink-2: #2b3060;
+  /* As vias da nota: amarelo = bateu, rosa = não bateu. Sempre com a palavra escrita. */
+  --via-amarela: #ffcf33;
+  --via-rosa: #ffb3c7;
+}
+
+@theme inline {
+  --color-via-amarela: var(--via-amarela);
+  --color-via-rosa: var(--via-rosa);
+  --color-paper: var(--paper);
+  --color-paper-edge: var(--paper-edge);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-text-4: var(--text-4);
+  --color-text-5: var(--text-5);
+  --color-accent: var(--accent);
+  --color-accent-surface: var(--accent-surface);
+  --color-accent-border: var(--accent-border);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-track: var(--track);
+  --color-ok: var(--ok);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-border: var(--danger-border);
+  --font-display: var(--font-stack-display, "Gabarito"), var(--font-stack-sans, "Figtree"), Arial, sans-serif;
+  --font-sans: var(--font-stack-sans, "Figtree"), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-stack-mono, "JetBrains Mono"), "SFMono-Regular", Consolas, monospace;
+}
+
+/* Set on <html> by both root layouts, through the classes in fonts/index.ts. */
+.public-fonts {
+  --font-stack-sans: var(--font-figtree-ext), var(--font-figtree);
+  --font-stack-display: var(--font-gabarito-ext), var(--font-gabarito);
+  --font-stack-mono: var(--font-jetbrains), var(--font-jetbrains-ext);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Unlayered, so it wins over border color utilities. The public site opts out and sets the default
+   in the base layer, so its own border colors apply. */
+*:where(:not(.site-ui, .site-ui *)) {
+  border-color: var(--border);
+}
+
+@layer base {
+  .site-ui,
+  .site-ui * {
+    border-color: var(--border);
+  }
+}
+
+::selection {
+  background: var(--via-amarela);
+  color: var(--ink);
+}
+
+@layer base {
+  /* Títulos e números grandes usam a letra da logo. */
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Public site colors, scoped so the dashboard keeps its own. */
+.site-ui {
+  --bg: #ffffff;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll-triggered animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.animate-on-scroll-delay-1 { animation-delay: 0.1s; }
+.animate-on-scroll-delay-2 { animation-delay: 0.2s; }
+.animate-on-scroll-delay-3 { animation-delay: 0.3s; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-on-scroll {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #aeb6de;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c86b8;
+}
+
+/* Toast animation */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Pricing volume slider */
+.volume-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.volume-range:focus-visible { outline: none; }
+.volume-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+.volume-range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+.volume-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0;
+  box-shadow: 0 2px 8px rgba(17, 21, 59, 0.25), 0 0 0 6px rgba(36, 51, 181, 0.12);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.volume-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0;
+  box-shadow: 0 2px 8px rgba(17, 21, 59, 0.25), 0 0 0 6px rgba(36, 51, 181, 0.12);
+}
+.volume-range:active::-webkit-slider-thumb { transform: scale(1.08); box-shadow: 0 2px 8px rgba(17,21,59,.25), 0 0 0 9px rgba(36,51,181,.14); }
+.volume-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--accent); }
+
+/* ------------------------------------------------------------------ */
+/*  Accessibility                                                      */
+/* ------------------------------------------------------------------ */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dashboard design system                                            */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-9 shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-[8px] px-4 text-[13.5px] font-medium transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-sm {
+    @apply min-h-8 rounded-[7px] px-3 text-[12.5px];
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-text;
+  }
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-text;
+  }
+  .btn-secondary {
+    @apply border border-border-strong text-text hover:bg-text/5;
+  }
+  .btn-ghost {
+    @apply text-text-2 hover:bg-text/5 hover:text-text;
+  }
+  .btn-danger {
+    @apply border border-danger-border text-danger hover:bg-danger/10;
+  }
+
+  .field {
+    @apply w-full rounded-[9px] border border-border-strong bg-surface px-3 py-2.5 text-[16px] text-text outline-none transition-colors placeholder:text-text-5 sm:text-[14px];
+    min-height: 42px;
+  }
+  .field:hover {
+    border-color: #7c86b8;
+  }
+  .field:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(36 51 181 / 0.18);
+    outline: none;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  .field:disabled,
+  .field[readonly] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  /* Keeps the native picker icon visible on the light background. */
+  input.field:is([type="date"], [type="month"], [type="datetime-local"]) {
+    color-scheme: light;
+  }
+  textarea.field {
+    min-height: 84px;
+    line-height: 1.5;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent);
+    color-scheme: light;
+  }
+  select.field {
+    color-scheme: light;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    text-overflow: ellipsis;
+  }
+  select.field:not([multiple]) {
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234d5380' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 16px;
+  }
+  select.field:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  select.field option {
+    background-color: #ffffff;
+    color: #11153b;
+  }
+  .field-label {
+    @apply text-[13px] font-medium text-text-2;
+  }
+  .field-hint {
+    @apply text-[12px] text-text-4;
+  }
+
+  .eyebrow {
+    @apply text-[13px] font-medium text-text-3;
+  }
+
+  .banner {
+    @apply flex items-start gap-3 rounded-[11px] border p-4 text-[13.5px];
+  }
+  .banner-danger {
+    @apply border-danger-border bg-danger-surface text-danger;
+  }
+  .banner-warn {
+    border-color: color-mix(in srgb, var(--via-amarela) 80%, var(--warn));
+    background: color-mix(in srgb, var(--via-amarela) 28%, var(--surface));
+    color: var(--text-2);
+  }
+  .banner-ok {
+    @apply border-accent-border bg-accent-surface text-text-2;
+  }
+  .banner-info {
+    border-color: color-mix(in oklch, var(--info) 35%, transparent);
+    background: color-mix(in oklch, var(--info) 8%, var(--surface));
+    color: var(--text-2);
+  }
+  .banner-accent {
+    @apply border-accent-border bg-accent-surface text-text-2;
+  }
+
+  .choice {
+    @apply flex cursor-pointer items-center gap-3 rounded-[9px] border border-border-strong px-3.5 py-3 transition-colors hover:bg-hover;
+    min-height: 48px;
+  }
+  .choice:has(input:checked),
+  .choice[aria-pressed="true"] {
+    border-color: var(--accent-border);
+    background: var(--accent-surface);
+  }
+  .choice:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .surface {
+    @apply rounded-[12px] border border-border bg-surface;
+  }
+
+  .row-hover {
+    @apply transition-colors hover:bg-text/[0.03];
+  }
+}
+
+/* Dashboard page entrance */
+@keyframes dash-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dash-in { animation: dash-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dash-in-1 { animation-delay: 0.05s; }
+.dash-in-2 { animation-delay: 0.1s; }
+.dash-in-3 { animation-delay: 0.15s; }
+
+/* Landing: payment platforms feeding Batenota */
+@keyframes flow-dash { to { stroke-dashoffset: -22; } }
+@keyframes flow-line-move { to { background-position: 22px 0; } }
+.flow-path { animation: flow-dash 1.2s linear infinite; opacity: 0.7; }
+.flow-line {
+  background-image: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 11px);
+  background-size: 22px 2px;
+  background-repeat: repeat-x;
+  opacity: 0.7;
+  animation: flow-line-move 1.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-path, .flow-line { animation: none; }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e4e7f6 25%, #f3f5fd 50%, #e4e7f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Modal entrance (was referencing a missing .animate-in) */
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.modal-in { animation: modal-in 0.2s ease-out both; }
+
+/* Larger touch targets on touch devices */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 40px; }
+}
+
+@keyframes bar-grow {
+  from { transform: scaleY(0); opacity: 0.4; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.bar-grow { transform-origin: bottom; animation: bar-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .bar-grow { animation: none; }
+}
+
+/* Spreadsheet import: a row with a problem gets a quiet marker on its left edge; a fixed row flashes once. */
+.row-invalid {
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+@keyframes row-flash {
+  from { background-color: color-mix(in oklab, var(--ok) 22%, transparent); }
+  to { background-color: transparent; }
+}
+.row-flash {
+  animation: row-flash 1.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-flash { animation: none; }
+}
+
+/* Dashboard on phones: room taken by the fixed bottom bar. Pages and sticky bars offset by --bottom-bar. */
+@media (max-width: 63.999rem) {
+  .has-bottom-bar:has([data-bottom-bar]) { --bottom-bar: calc(57px + env(safe-area-inset-bottom)); }
+  /* With the on-screen keyboard open (a text field focused on a touch screen) the bar gets out of the way. */
+  @media (pointer: coarse) {
+    .has-bottom-bar:has(:is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="file"])):focus) { --bottom-bar: 0px; }
+    .has-bottom-bar:has(:is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="file"])):focus) [data-bottom-bar] { display: none; }
+  }
+}
+
+/* New service invoice and invoice detail: one typeface (no mono, no capitals), larger fields, readable secondary text. */
+.note-ui {
+  --surface: #ffffff;
+}
+.note-ui .font-mono { font-family: var(--font-sans), system-ui, sans-serif; }
+.note-ui .eyebrow { font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none; }
+.note-ui .uppercase:not(input) { text-transform: none; }
+.note-ui .field { min-height: 48px; border-color: #7c86b8; border-radius: 12px; font-size: 16px; }
+.note-ui .field:focus-visible { border-color: var(--accent); }
+.note-ui .field[aria-invalid="true"] { border-color: var(--danger); }
+.note-ui .field-label { font-size: 14px; }
+.note-ui .field-hint { font-size: 13px; }
+.note-ui .btn { min-height: 44px; }
+.note-ui .choice { border-radius: 12px; }
+/* Border colors as classes: the unlayered `*` rule above wins over color utilities. */
+.note-ui .note-outline, .note-ui .btn-secondary { border-color: #7c86b8; }
+.note-ui .btn-danger { border-color: #c9385f; }
+.note-ui .btn-issue { border-color: transparent; }
+.note-ui a[href="/app/webhooks"] { display: inline-flex; min-height: 44px; align-items: center; }
+.note-ui .note-ok { border-color: #e5b41a; background: #fff4cf; }
+.note-ui .note-refused { border-color: var(--danger-border); background: var(--danger-surface); }
+.note-ui [role="combobox"] ~ button { display: flex; width: 44px; height: 44px; right: 2px; align-items: center; justify-content: center; }
+.note-ui .note-link { display: inline-flex; min-height: 44px; min-width: 44px; cursor: pointer; align-items: center; color: var(--accent); font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.note-ui .btn-issue { min-height: 52px; background: var(--accent); color: #fff; border-radius: 12px; font-size: 16px; font-weight: 600; }
+.note-ui .btn-issue:hover { background: var(--ink); }
+
+/* Phones: the issue button lives in a fixed bar with the customer and the amount. */
+@media (max-width: 63.999rem) {
+  html:has([data-issue-bar]) { scroll-padding-bottom: 112px; }
+  .note-bar { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); background: var(--bg); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  /* With the on-screen keyboard open the bar hides instead of covering the field. Only visibility changes: moving
+     it would shift the page under the finger that is leaving the field. */
+  @media (pointer: coarse) {
+    .note-ui:has(:is(textarea, select, input:not([type="checkbox"], [type="radio"])):focus) .note-bar { visibility: hidden; }
+  }
+}
+/* Computers: "Check the note" is the yellow copy of the invoice, with its perforated edge. */
+@media (min-width: 64rem) {
+  .note-paper {
+    --text-2: #2b3060;
+    --text-3: #2b3060;
+    --text-4: #2b3060;
+    --text-5: #2b3060;
+    --accent-surface: #fff4cf;
+    --accent-border: #e5b41a;
+    --warn: #5c3d00;
+    --danger: #8f0f33;
+    --surface: #fff4cf;
+    --border: #e5b41a;
+    --border-soft: #e5b41a;
+    background: #ffe28a;
+    color: var(--ink);
+    border-radius: 12px 12px 0 0;
+    padding: 24px 24px 40px;
+    /* O picote da nota: dentes de 12px na borda de baixo. */
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / 24px 100% repeat-x;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / 24px 100% repeat-x;
+  }
+  .note-paper .btn-ghost:hover { background: rgb(0 0 0 / 0.05); color: var(--ink); }
+  /* The sheet scrolls by itself when the tax estimate makes it tall: the button stays in sight. */
+  .note-paper .note-bar { position: sticky; bottom: -24px; margin-block: -8px; padding-block: 8px; background: #ffe28a; }
+  .note-paper .note-bar .btn-issue { width: 100%; }
+}
+
+/* The notes screen: one typeface, no upper case, 44px targets, also inside the shared pieces it shows. */
+@layer utilities {
+  .notes-screen .font-mono {
+    font-family: var(--font-sans);
+  }
+  .notes-screen .btn,
+  .notes-screen .field {
+    min-height: 44px;
+  }
+}
+
+/* O picote da logo na borda de baixo de uma faixa ou de um recibo. */
+.picote {
+  --dente: 28px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / var(--dente) 100% repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / var(--dente) 100% repeat-x;
+}
