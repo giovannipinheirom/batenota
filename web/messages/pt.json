@@ -1122,7 +1122,8 @@
       "close": "Fechar busca",
       "placeholder": "O que você procura?",
       "empty": "Nenhuma página com esse nome. Tente outra palavra."
-    }
+    },
+    "ways": "Formas de emitir"
   },
   "Site": {
     "note": {
@@ -1165,9 +1166,9 @@
   "Home": {
     "start": "Criar conta",
     "hero": {
-      "titleFirst": "Nota fácil.",
-      "titleRest": "Faturamento sob controle.",
-      "lead": "Emita pelo painel ou deixe a nota sair sozinha a cada venda paga. Se você é MEI, veja quanto já faturou no ano e quanto ainda cabe no limite.",
+      "titleFirst": "Vendeu?",
+      "titleRest": "A nota sai sozinha.",
+      "lead": "A Batenota emite a nota de cada venda paga e envia ao seu cliente. E, se você é MEI, sempre sabe quanto já faturou no ano.",
       "how": "Ver como funciona",
       "note": "Para MEI e empresas do Simples Nacional. É preciso ter um certificado digital A1."
     },
@@ -1195,7 +1196,7 @@
       },
       "sell": {
         "title": "Deixe a nota sair",
-        "body": "Cada pagamento aprovado vira nota. Vendeu por fora? Emita pelo painel ou repita uma nota que você já fez."
+        "body": "Cada pagamento aprovado vira nota, e o seu cliente recebe o PDF e o XML por e-mail."
       },
       "art": {
         "certificate": "Certificado A1",
@@ -1329,6 +1330,39 @@
     "photos": {
       "laptop": "Mulher sorrindo enquanto usa o computador na mesa de trabalho",
       "phone": "Mulher sorri ao olhar o celular, ao lado do notebook"
+    },
+    "ways": {
+      "title": "Do seu jeito.",
+      "lead": "Nem toda venda chega igual. Escolha como cada nota sai.",
+      "sale": {
+        "title": "Vendeu pela internet",
+        "body": "O pagamento foi aprovado na sua plataforma? A nota sai sem você abrir o painel."
+      },
+      "repeat": {
+        "title": "Tem cliente fixo",
+        "body": "Agende a nota para repetir toda semana, a cada duas semanas ou todo mês."
+      },
+      "sheet": {
+        "title": "Juntou várias notas",
+        "body": "Envie uma planilha do Excel ou CSV e emita todas de uma vez."
+      },
+      "ai": {
+        "title": "Prefere pedir para a IA",
+        "body": "Conecte o Claude ou outro agente e peça a nota por mensagem. Em produção, ela só sai depois que você confirma."
+      },
+      "more": "Foi uma venda avulsa? Emita pelo painel. Os dados de quem já recebeu nota ficam salvos, e você pode convidar sua equipe.",
+      "art": {
+        "issued": "Emitida",
+        "scheduled": "Agendada",
+        "batch": "3 notas emitidas",
+        "dates": {
+          "first": "5 de janeiro",
+          "second": "5 de fevereiro",
+          "third": "5 de março"
+        },
+        "ask": "Emite uma nota de R$ 450 de consultoria para a Padaria Estrela.",
+        "reply": "Nota de R$ 450,00 para a Padaria Estrela. Posso emitir?"
+      }
     }
   },
   "Language": {

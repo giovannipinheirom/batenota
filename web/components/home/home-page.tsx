@@ -4,6 +4,7 @@ import { NextIntlClientProvider, useLocale, useMessages, useTranslations } from 
 import { Check } from "lucide-react";
 import { LivePanel } from "@/components/home/live-panel";
 import { RevenueTotal } from "@/components/home/revenue-meter";
+import { WAYS, WayArt } from "@/components/home/way-art";
 import { StepArt } from "@/components/home/step-art";
 import { GreenCta, PaperSection, Section, SectionIntro } from "@/components/site/blocks";
 import { FaqSection } from "@/components/site/faq";
@@ -138,6 +139,20 @@ export function HomePage({ nfe }: { nfe?: NfeStatus }) {
               ))}
             </ol>
           </Reveal>
+        </Section>
+
+        <Section id="formas-de-emitir" labelledBy="home-ways" className="bg-[#eef0fb]">
+          <Reveal><div className="rise"><SectionIntro id="home-ways" title={t("ways.title")} lead={t("ways.lead")} /></div></Reveal>
+          <Reveal className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+            {WAYS.map((way, index) => (
+              <article key={way} className={cn("rise flex min-w-0 flex-col rounded-[24px] bg-white p-6 sm:p-8", index % 3 === 0 ? "lg:col-span-7" : "lg:col-span-5")} style={order(index)}>
+                <h3 className="text-balance font-display text-[clamp(24px,2.4vw,30px)] font-bold leading-tight tracking-[-0.015em]">{t(`ways.${way}.title`)}</h3>
+                <p className="mt-2.5 max-w-[480px] text-pretty text-[16px] leading-[1.55] text-text-2"><NoBreakTerms text={t(`ways.${way}.body`)} /></p>
+                <WayArt way={way} />
+              </article>
+            ))}
+          </Reveal>
+          <p className="mt-8 max-w-[640px] text-pretty text-[16px] leading-[1.55] text-text-2"><NoBreakTerms text={t("ways.more")} /></p>
         </Section>
 
         <Section id="faturamento" labelledBy="home-panel" className="bg-ink text-white [perspective:1600px]">

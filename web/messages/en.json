@@ -1122,7 +1122,8 @@
       "close": "Close search",
       "placeholder": "What are you looking for?",
       "empty": "No page with that name. Try another word."
-    }
+    },
+    "ways": "Ways to issue"
   },
   "Site": {
     "note": {
@@ -1165,9 +1166,9 @@
   "Home": {
     "start": "Create account",
     "hero": {
-      "titleFirst": "Easy invoices.",
-      "titleRest": "Revenue under control.",
-      "lead": "Issue from the dashboard or let the invoice go out by itself on every paid sale. If you are a MEI, see how much you have billed this year and how much still fits in the limit.",
+      "titleFirst": "Made a sale?",
+      "titleRest": "The invoice goes out by itself.",
+      "lead": "Batenota issues the invoice for every paid sale and sends it to your customer. And, if you are a MEI, you always know how much you have billed this year.",
       "how": "See how it works",
       "note": "For MEI and Simples Nacional companies in Brazil. You need an A1 digital certificate."
     },
@@ -1195,7 +1196,7 @@
       },
       "sell": {
         "title": "Let the invoice go out",
-        "body": "Every approved payment becomes an invoice. Sold elsewhere? Issue from the dashboard or repeat an invoice you already made."
+        "body": "Every approved payment becomes an invoice, and your customer gets the PDF and the XML by email."
       },
       "art": {
         "certificate": "A1 certificate",
@@ -1329,6 +1330,39 @@
     "photos": {
       "laptop": "Woman smiling while using her laptop at her work desk",
       "phone": "Woman smiling at her phone, next to a laptop"
+    },
+    "ways": {
+      "title": "Your way.",
+      "lead": "Not every sale arrives the same way. Choose how each invoice goes out.",
+      "sale": {
+        "title": "Sold online",
+        "body": "Payment approved on your platform? The invoice goes out without you opening the dashboard."
+      },
+      "repeat": {
+        "title": "Regular customers",
+        "body": "Schedule the invoice to repeat every week, every two weeks or every month."
+      },
+      "sheet": {
+        "title": "Invoices piled up",
+        "body": "Upload an Excel or CSV spreadsheet and issue them all at once."
+      },
+      "ai": {
+        "title": "Rather ask your AI",
+        "body": "Connect Claude or another agent and ask for the invoice in a message. In production, it only goes out after you confirm."
+      },
+      "more": "A one-off sale? Issue from the dashboard. The details of past customers are saved, and you can invite your team.",
+      "art": {
+        "issued": "Issued",
+        "scheduled": "Scheduled",
+        "batch": "3 invoices issued",
+        "dates": {
+          "first": "January 5",
+          "second": "February 5",
+          "third": "March 5"
+        },
+        "ask": "Issue an invoice of R$ 450 for consulting to Padaria Estrela.",
+        "reply": "Invoice of R$ 450.00 for Padaria Estrela. Shall I issue it?"
+      }
     }
   },
   "Language": {

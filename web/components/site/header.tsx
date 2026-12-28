@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 const PRODUCT = [
   { key: "how", path: "#como-funciona" },
+  { key: "ways", path: "#formas-de-emitir" },
   { key: "billing", path: "#faturamento" },
   { key: "after", path: "#depois-da-venda" },
 ] as const;
