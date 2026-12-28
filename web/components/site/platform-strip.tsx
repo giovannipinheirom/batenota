@@ -15,11 +15,11 @@ export function PlatformStrip() {
   const soon = INTEGRATION_PLATFORMS.filter((platform) => platform.status === "soon").map((platform) => platform.name);
 
   return (
-    <section aria-label={t("label")} className="border-y border-border px-6 py-8">
+    <section aria-label={t("label")} className="border-b border-border px-6 pb-10 pt-8">
       <div className={cn(CONTAINER, "flex flex-col gap-4")}>
         <ul className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           {live.map((platform) => (
-            <li key={platform.id} className="text-[20px] font-semibold tracking-[-0.02em]">{platform.name}</li>
+            <li key={platform.id} className="text-[22px] transition-colors hover:text-accent font-semibold tracking-[-0.02em]">{platform.name}</li>
           ))}
         </ul>
         {soon.length > 0 && <p className="text-[14px] text-text-2">{t("soon", { names: new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(soon) })}</p>}

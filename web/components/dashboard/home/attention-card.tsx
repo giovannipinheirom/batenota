@@ -23,20 +23,20 @@ export function AttentionCard({ items }: { items: AttentionItem[] }) {
   const rows = all ? items : items.slice(0, VISIBLE);
 
   return (
-    <section aria-labelledby="attention-title" className="dash-in overflow-hidden rounded-[12px] border border-danger-border! bg-danger-surface">
-      <h2 id="attention-title" className="flex items-center gap-2 px-4 pt-4 pb-1 text-[15px] font-semibold text-danger sm:px-5">
+    <section aria-labelledby="attention-title" className="dash-in overflow-hidden rounded-[20px] border border-danger-border! bg-danger-surface">
+      <h2 id="attention-title" className="flex items-center gap-2 px-4 pt-5 pb-1 text-[16px] font-semibold text-danger sm:px-7">
         <TriangleAlert size={17} aria-hidden />
         {t("title")}
       </h2>
       <ul>
         {rows.map((item) => (
-          <li key={item.key} className="flex flex-col gap-3 border-t border-danger-border/60! px-4 py-3.5 first:border-t-0 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-5">
+          <li key={item.key} className="flex flex-col gap-3 border-t border-danger-border/60! px-4 py-4 first:border-t-0 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-7">
             <div className="min-w-0">
               <p className="break-words text-[15px] font-medium text-text">{item.title}</p>
               {item.text && <p className="mt-0.5 line-clamp-3 break-words text-[13.5px] text-text-2">{item.text}</p>}
             </div>
             {item.action && (
-              <Link href={item.action.href} aria-label={item.action.name} className="btn min-h-11 flex-none border border-danger-border! text-[14px] text-text hover:bg-text/5 max-sm:w-full">
+              <Link href={item.action.href} aria-label={item.action.name} className="btn min-h-11 flex-none border border-danger-border! bg-surface text-[14px] text-text hover:bg-white hover:shadow-[0_6px_16px_-8px_rgba(168,18,61,0.5)] max-sm:w-full">
                 {item.action.label}
               </Link>
             )}

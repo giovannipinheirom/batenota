@@ -1185,6 +1185,11 @@
       "sell": {
         "title": "Sell as usual",
         "body": "The invoice is issued for every approved payment. If the platform sends the customer's email, they get the PDF and XML."
+      },
+      "art": {
+        "certificate": "A1 certificate",
+        "address": "Batenota address",
+        "platform": "Your platform's dashboard"
       }
     },
     "panel": {
@@ -1222,6 +1227,11 @@
           "source": "Kiwify",
           "amount": "R$ 1,200.00"
         }
+      },
+      "count": {
+        "authorized": "Authorized",
+        "queued": "Queued",
+        "pending": "Needs you"
       }
     },
     "after": {

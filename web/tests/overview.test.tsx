@@ -130,8 +130,8 @@ describe("Notas autorizadas", () => {
     expect(bars).toHaveLength(7);
     expect(bars[0].style.height).toBe("3px");
     expect(bars[4].style.height).toBe("96px");
-    expect(bars[6].className).toContain("bg-accent");
-    expect(bars[4].className).toContain("bg-[#9aa5e8]");
+    expect(bars[6].className).toContain("bg-via-amarela");
+    expect(bars[4].className).toContain("bg-[#8f9bee]");
     const axis = screen.getAllByTestId("axis").map((node) => node.textContent);
     expect(axis).toHaveLength(7);
     expect(axis[0]).toBe("qui");

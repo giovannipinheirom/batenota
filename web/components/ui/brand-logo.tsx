@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 interface BrandLogoProps {
   /** Height in pixels. */
   size?: number;
@@ -44,6 +46,17 @@ export function BrandWordmark({ size = 24, variant = "color", className }: Brand
         <Mark variant={variant} />
       </g>
       <path transform="translate(16.5 0)" d={LETTERS} fill={COLORS[variant].text} />
+    </svg>
+  );
+}
+
+/** The mark on blue, coming together: the note and the coin arrive from each side and match. Goes inside a `Reveal`. */
+export function MatchMark({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 80 84" aria-hidden className={cn("overflow-visible", className)}>
+      <path d={NOTE} fill="#ffffff" className="match-note" />
+      <path d={COIN} fill={COLORS.color.coin} className="match-coin" />
+      <path d={LENS} fill={COLORS.color.lens} className="match-lens" />
     </svg>
   );
 }

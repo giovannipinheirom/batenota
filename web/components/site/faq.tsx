@@ -32,7 +32,7 @@ export function FaqSection({ nfe }: { nfe?: NfeStatus }) {
       <SectionIntro id="site-faq" title={t("title")} />
       <div className="mt-10 border-b border-border">
         {items.map((item, index) => (
-          <details key={item.key} open={index === 0} className="group border-t border-border">
+          <details key={item.key} open={index === 0} className="faq-item group border-t border-border">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
               <h3 className="min-w-0 text-balance text-[18px] font-semibold leading-snug tracking-[-0.01em]"><NoBreakTerms text={item.title} /></h3>
               <ChevronDown aria-hidden className="size-5 shrink-0 text-text-2 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
