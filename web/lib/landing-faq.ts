@@ -12,6 +12,7 @@ export const FAQ_ITEMS = [
   // The three types of invoice: the answer links to the guides of NF-e and NFC-e.
   { id: "types", path: "/docs/nfe", extra: { path: "/docs/nfce" } },
   { id: "company", path: "/docs" },
+  { id: "revenue", path: "/docs" },
   { id: "city", path: "/docs/municipalities" },
   { id: "code", path: "/docs/payment-integrations" },
 ] as const;

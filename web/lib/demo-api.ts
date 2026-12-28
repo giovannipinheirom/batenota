@@ -1,3 +1,4 @@
+import { YEAR_TOTAL } from "@/lib/home-sample";
 import { NextResponse } from "next/server";
 import providers from "./demo-providers.json";
 
@@ -84,8 +85,8 @@ const session = () => ({
 });
 
 const company = () => ({
-  id: "c1", tenantId: "demo", legalName: "Estúdio Exemplo LTDA", tradeName: "Estúdio Exemplo", taxId: "11222333000181",
-  taxRegime: "Simples Nacional", simplesRate: "6.00", simpleNational: true, environment: "test", status: "ready", setupGaps: [], certificateId: "k1", dpsSeries: "1", municipalReg: "123456",
+  id: "c1", tenantId: "demo", legalName: "Ana Ribeiro", tradeName: "Estúdio Exemplo", taxId: "11222333000181",
+  taxRegime: "MEI", simplesRate: null, simpleNational: true, environment: "test", status: "ready", setupGaps: [], certificateId: "k1", dpsSeries: "1", municipalReg: "123456",
   municipalityCode: "3550308", defaultServiceCode: "080201", addressStreet: "Avenida Paulista", addressNumber: "1000",
   addressDistrict: "Bela Vista", addressCity: "São Paulo", addressState: "SP", addressZip: "01310100",
   createdAt: at(80), updatedAt: at(2),
@@ -112,15 +113,27 @@ const notes = () => [
 ];
 
 const certificate = () => ({
-  id: "k1", companyId: "c1", serialNumber: "00", issuer: "AC Exemplo", subject: "Estúdio Exemplo LTDA", fingerprint: "00",
+  id: "k1", companyId: "c1", serialNumber: "00", issuer: "AC Exemplo", subject: "Ana Ribeiro", fingerprint: "00",
   validFrom: at(80), validUntil: at(-285), status: "active", createdAt: at(80), purpose: "company",
 });
 
 const fiscalProfile = () => ({
-  id: "f1", tenantId: "demo", companyId: "c1", taxRegime: "SIMPLES_NACIONAL", simpleNational: true, specialTaxRegime: null,
+  id: "f1", tenantId: "demo", companyId: "c1", taxRegime: "MEI", simpleNational: true, specialTaxRegime: null,
   ibsCbsRegularOption: false, ibsCbsRegularFrom: null, validFrom: day(80), validUntil: null, source: "user",
   reviewStatus: "approved", reviewedBy: null, reviewedAt: at(80), createdAt: at(80),
 });
+
+/** Same figures as the home page. The 2027 MEI limit comes from a web search, not yet checked in the law: confirm it before using it anywhere real. */
+const meiLimit = () => {
+  const year = Number(day(0).slice(0, 4));
+  const limit = year < 2027 ? 81000 : 110000;
+  const manual = 4500;
+  return {
+    applicable: true, year, limit, toleranceLimit: limit * 1.2, proportional: false, openingDate: null,
+    revenue: { total: YEAR_TOTAL, corvo: YEAR_TOTAL - manual, portal: 0, manual },
+    remaining: limit - YEAR_TOTAL, percentUsed: Math.round((YEAR_TOTAL * 1000) / limit) / 10, status: "ok",
+  };
+};
 
 const connection = () => ({
   id: "g1", provider: "hotmart", environment: "test", companyId: "c1", state: "active", externalAccountId: null,
@@ -147,6 +160,7 @@ function sample(route: string): unknown {
   if (/^companies\/c1$/.test(route)) return company();
   if (/certificates$/.test(route)) return [certificate()];
   if (/^companies\/c1\/dps-sequence$/.test(route)) return { series: "1", lastNumber: 129 };
+  if (/^companies\/c1\/mei-limit$/.test(route)) return meiLimit();
   if (/^companies\/c1\/accountant-package$/.test(route)) return { email: "contador@example.com", lastSentMonth: null };
   if (/^companies\/c1\/fiscal-profile$/.test(route)) return [fiscalProfile()];
   if (/^integrations\/connections\/g1$/.test(route)) return connection();

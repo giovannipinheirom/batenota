@@ -4,7 +4,7 @@ Fotos do Pexels, usadas como ilustração na página inicial. A [licença do Pex
 
 | Arquivo | Origem | Alterações |
 |---|---|---|
-| `web/public/fotos/fotografa.jpg` | https://www.pexels.com/photo/woman-holding-a-camera-in-a-studio-16459051/ | Recorte; marca da câmera apagada |
+| `web/public/fotos/nota-no-computador.jpg` | https://www.pexels.com/photo/woman-using-a-laptop-and-smiling-at-the-camera-8837201/ | Recorte |
 | `web/public/fotos/venda-no-celular.jpg` | https://www.pexels.com/photo/young-woman-working-at-home-office-desk-36713173/ | Recorte |
 
 As pessoas das fotos não são clientes. Não coloque nome, depoimento ou qualquer texto que faça parecer que elas usam ou recomendam a Batenota: a licença proíbe.

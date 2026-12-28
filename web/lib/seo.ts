@@ -32,9 +32,9 @@ export interface SiteCopy {
 
 export const SITE_COPY: Record<SeoLocale, SiteCopy> = {
   en: {
-    title: "Batenota: the invoice goes out by itself",
+    title: "Batenota: easy invoices, revenue under control",
     description:
-      "Made a sale? Batenota issues the invoice for every approved payment and sends it to your customer. For MEI and Simples Nacional companies in Brazil.",
+      "Issue invoices easily, or on every paid sale, and track the year's revenue against the MEI limit. For MEI and Simples Nacional companies in Brazil.",
     ogAlt: "Batenota: your invoice matches your money",
     tagline:
       "Open source (AGPL-3.0), self-hostable REST API and MCP server to issue Brazilian invoices (NFS-e, NF-e and NFC-e) for MEI and Simples Nacional companies.",
@@ -52,9 +52,9 @@ export const SITE_COPY: Record<SeoLocale, SiteCopy> = {
     ],
   },
   pt: {
-    title: "Batenota: vendeu, a nota fiscal já saiu",
+    title: "Batenota: nota fiscal fácil e faturamento sob controle",
     description:
-      "Vendeu? A Batenota emite a nota fiscal de cada pagamento aprovado e envia o PDF e o XML ao cliente. Para MEI e empresas do Simples Nacional.",
+      "Emita nota fiscal sem esforço, até sozinha a cada venda paga, e acompanhe o faturamento do ano no limite do MEI. Para MEI e Simples Nacional.",
     ogAlt: "Batenota: a nota bate com o dinheiro",
     tagline:
       "API REST e servidor MCP open source (AGPL-3.0), com opção self-hosted, para emitir notas fiscais (NFS-e, NF-e e NFC-e) de empresas MEI e do Simples Nacional.",

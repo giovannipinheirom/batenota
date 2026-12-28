@@ -1155,11 +1155,11 @@
   "Home": {
     "start": "Create account",
     "hero": {
-      "titleFirst": "Made a sale?",
-      "titleRest": "The invoice is out.",
-      "lead": "Batenota issues an invoice for every approved payment and sends it to your customer. For MEI and Simples Nacional companies in Brazil.",
+      "titleFirst": "Easy invoices.",
+      "titleRest": "Revenue under control.",
+      "lead": "Issue from the dashboard or let the invoice go out by itself on every paid sale. If you are a MEI, see how much you have billed this year and how much still fits in the limit.",
       "how": "See how it works",
-      "note": "To issue invoices, the company needs an A1 digital certificate."
+      "note": "For MEI and Simples Nacional companies in Brazil. You need an A1 digital certificate."
     },
     "receipt": {
       "label": "Example of a sale",
@@ -1170,12 +1170,13 @@
       "number": "NFS-e no. 128",
       "sent": "Customer notified",
       "files": "PDF and XML",
-      "match": "Matched"
+      "match": "Matched",
+      "year": "Billed this year"
     },
     "steps": {
-      "title": "Three steps and you can forget about invoices.",
+      "title": "Issuing invoices is now the easy part.",
       "company": {
-        "title": "Register the company",
+        "title": "Register once",
         "body": "Enter the CNPJ and upload the A1 digital certificate. Public data comes filled in."
       },
       "connect": {
@@ -1183,8 +1184,8 @@
         "body": "Copy the address Batenota shows and paste it in your platform's dashboard. On PushinPay, it goes with each charge."
       },
       "sell": {
-        "title": "Sell as usual",
-        "body": "The invoice is issued for every approved payment. If the platform sends the customer's email, they get the PDF and XML."
+        "title": "Let the invoice go out",
+        "body": "Every approved payment becomes an invoice. Sold elsewhere? Issue from the dashboard or repeat an invoice you already made."
       },
       "art": {
         "certificate": "A1 certificate",
@@ -1193,8 +1194,8 @@
       }
     },
     "panel": {
-      "title": "Everything in one dashboard.",
-      "lead": "See what went out, what is queued and what needs you.",
+      "title": "Know how much you have billed.",
+      "lead": "Batenota adds up your invoices of the year and compares them with the MEI limit. No spreadsheet needed.",
       "window": "December invoices",
       "tag": "Example",
       "status": {
@@ -1232,6 +1233,27 @@
         "authorized": "Authorized",
         "queued": "Queued",
         "pending": "Needs you"
+      },
+      "list": "And every invoice with its status in sight.",
+      "meter": {
+        "title": "Billed this year",
+        "status": "Within the MEI limit",
+        "issued": "Invoices issued by Batenota",
+        "manual": "Entered by you"
+      },
+      "points": {
+        "alert": {
+          "title": "A warning before you go over",
+          "body": "You get an email when you reach 80% of the MEI limit, and another if you go over it."
+        },
+        "outside": {
+          "title": "What came from elsewhere counts too",
+          "body": "Issued an invoice in another system? Type in the amount and the year's total is complete."
+        },
+        "month": {
+          "title": "The month ready for your accountant",
+          "body": "Turn on delivery and, on the 1st, your accountant gets a link with last month's XML, PDF and summary. In any tax regime."
+        }
       }
     },
     "after": {
@@ -1245,17 +1267,13 @@
         "title": "The buyer's CPF is missing",
         "body": "The sale waits in Pending sales. You fill in the data and the invoice goes out."
       },
-      "accountant": {
-        "title": "Your accountant asked for the invoices",
-        "body": "Turn on delivery to your accountant and, on the 1st, they get a link with last month's XML, PDF and summary."
-      },
       "companies": {
         "title": "You have more than one CNPJ",
         "body": "Add each company with its own certificate and invoices, in the same account."
       }
     },
     "closing": {
-      "title": "Your next sale can go out with an invoice.",
+      "title": "Start with your next invoice.",
       "lead": "Add your company and issue a test invoice, with no fiscal value."
     },
     "demos": {
@@ -1299,7 +1317,7 @@
       }
     },
     "photos": {
-      "photographer": "Photographer holding her camera in a studio",
+      "laptop": "Woman smiling while using her laptop at her work desk",
       "phone": "Woman smiling at her phone, next to a laptop"
     }
   },
@@ -4030,6 +4048,11 @@
         "q": "Do I need to code?",
         "a": "No. You can use the dashboard, connect your sales platform or ask your AI for the invoice.",
         "link": "See how to connect"
+      },
+      "revenue": {
+        "q": "Does Batenota track my revenue?",
+        "a": "For MEI, yes: it adds up the invoices of the year, shows how much is left before the limit and emails you when you get close. On Simples Nacional, you follow the invoices and your accountant can get each month's summary. It does not read your bank account.",
+        "link": "See the documentation"
       }
     }
   },
