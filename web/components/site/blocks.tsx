@@ -22,7 +22,7 @@ export function SectionIntro({ id, title, lead, children, tone = "dark" }: { id:
 
 export function Section({ id, labelledBy, className, children }: { id?: string; labelledBy: string; className?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("scroll-mt-[80px] px-6 py-[104px]", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn("px-6 py-[104px]", className)}>
       <div className={CONTAINER}>{children}</div>
     </section>
   );
@@ -31,7 +31,7 @@ export function Section({ id, labelledBy, className, children }: { id?: string; 
 /** The yellow copy of the invoice: a band with a perforated bottom edge. */
 export function PaperSection({ id, labelledBy, children }: { id?: string; labelledBy: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className="picote relative z-10 scroll-mt-[80px] bg-paper px-6 pb-[128px] pt-[104px] text-ink">
+    <section id={id} aria-labelledby={labelledBy} className="picote relative z-10 bg-paper px-6 pb-[128px] pt-[104px] text-ink">
       <div className={CONTAINER}>{children}</div>
     </section>
   );

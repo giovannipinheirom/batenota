@@ -572,8 +572,8 @@ html {
 /* O picote da logo na borda de baixo de uma faixa ou de um recibo. */
 .picote {
   --dente: 28px;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / var(--dente) 100% repeat-x;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% calc(100% + 1px) / var(--dente) 100% repeat-x;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / var(--dente) calc(100% + 1px) repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / var(--dente) calc(100% + 1px) repeat-x;
 }
 
 /* ------------------------------------------------------------------ */
