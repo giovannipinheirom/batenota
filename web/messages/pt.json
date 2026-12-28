@@ -1235,9 +1235,7 @@
       },
       "meter": {
         "title": "Faturado no ano",
-        "status": "Dentro do limite do MEI",
-        "issued": "Notas emitidas pela Batenota",
-        "manual": "Informado por você"
+        "status": "Dentro do limite do MEI"
       },
       "points": {
         "alert": {
@@ -1258,7 +1256,14 @@
         "queued": "Na fila",
         "pending": "Falta dado"
       },
-      "label": "Exemplo do painel da Batenota: uma venda chega e a nota é autorizada"
+      "label": "Exemplo do painel da Batenota: uma venda chega e a nota é autorizada",
+      "notice": {
+        "from": "E-mail da Batenota",
+        "subject": "Estúdio Exemplo chegou a 80% do teto do MEI",
+        "body": "O faturamento do ano já está perto do limite. Suas notas continuam saindo: este é só um aviso.",
+        "used": "Já faturado",
+        "left": "Ainda cabe"
+      }
     },
     "after": {
       "title": "Depois da venda, também.",
@@ -1294,8 +1299,8 @@
         "tab": "Pedi à IA",
         "window": "Claude, com a Batenota conectada",
         "tag": "Conectado",
-        "prompt": "Emite uma nota de R$ 450 de consultoria pra Padaria Estrela.",
-        "reply": "Nota de R$ 450,00 para a Padaria Estrela. Posso emitir?",
+        "prompt": "Emite uma nota de R$ 450 de consultoria pra Padaria Aurora.",
+        "reply": "Nota de R$ 450,00 para a Padaria Aurora. Posso emitir?",
         "amount": "R$ 450,00",
         "service": "Consultoria"
       },
@@ -1315,7 +1320,7 @@
           "reply": "Duas ainda estão na fila, esperando a autorização. Quer que eu consulte de novo?"
         },
         "cancel": {
-          "ask": "Cancela a nota da Padaria Estrela. Saiu com o valor errado.",
+          "ask": "Cancela a nota da Padaria Aurora. Saiu com o valor errado.",
           "reply": "É a nota de R$ 450,00, emitida hoje. Confirma o cancelamento?"
         }
       }
@@ -1353,8 +1358,8 @@
           "second": "5 de fevereiro",
           "third": "5 de março"
         },
-        "ask": "Emite uma nota de R$ 450 de consultoria para a Padaria Estrela.",
-        "reply": "Nota de R$ 450,00 para a Padaria Estrela. Posso emitir?"
+        "ask": "Emite uma nota de R$ 450 de consultoria para a Padaria Aurora.",
+        "reply": "Nota de R$ 450,00 para a Padaria Aurora. Posso emitir?"
       }
     }
   },
@@ -4066,8 +4071,8 @@
     "items": {
       "types": {
         "q": "Quais notas a Batenota emite?",
-        "a": "NFS-e, de serviço, pelo padrão nacional. NF-e, de produto. NFC-e, o cupom do caixa. A emissão automática a partir das plataformas de venda é de NFS-e.",
-        "aTest": "Nesta instalação, NF-e e NFC-e estão só em teste.",
+        "a": "A nota de serviço (NFS-e), pelo padrão nacional. É ela que sai sozinha a cada venda. O sistema também tem a nota de produto (NF-e) e o cupom do caixa (NFC-e), que você emite pelo painel.",
+        "aTest": "Por enquanto, a NF-e e a NFC-e estão só em teste.",
         "link": "Guia da NF-e",
         "link2": "Guia da NFC-e"
       },
@@ -4090,6 +4095,11 @@
         "q": "A Batenota controla meu faturamento?",
         "a": "Para MEI, sim: ela soma as notas do ano, mostra quanto falta para o limite e avisa por e-mail quando você chega perto. No Simples Nacional, você acompanha as notas e o contador pode receber o resumo de cada mês. Ela não consulta sua conta bancária.",
         "link": "Ver a documentação"
+      },
+      "certificate": {
+        "q": "O que é o certificado digital A1?",
+        "a": "É um arquivo com senha que funciona como a assinatura da sua empresa na internet. A Batenota usa esse arquivo para assinar suas notas e o guarda com criptografia. Você compra de uma certificadora credenciada pela ICP-Brasil, e ele vale por um ano. Na hora da compra, peça o tipo A1, em arquivo: o A3, em cartão ou token, não serve aqui.",
+        "link": "Ver como começar"
       }
     }
   },
@@ -6201,8 +6211,8 @@
       "window": "Claude, com a Batenota conectada",
       "tag": "Exemplo",
       "you": "Você",
-      "ask": "Emite uma nota de R$ 450 de consultoria pra Padaria Estrela.",
-      "preview": "Confira antes de eu emitir: R$ 450,00, consultoria, Padaria Estrela, com envio por e-mail ao cliente. Posso emitir?",
+      "ask": "Emite uma nota de R$ 450 de consultoria pra Padaria Aurora.",
+      "preview": "Confira antes de eu emitir: R$ 450,00, consultoria, Padaria Aurora, com envio por e-mail ao cliente. Posso emitir?",
       "yes": "Pode.",
       "done": "Nota autorizada. O PDF e o XML foram para o e-mail do cliente."
     },
@@ -6211,7 +6221,7 @@
       "label": "Tipos de pedido",
       "issue": {
         "tab": "Emitir",
-        "a": "Emite uma nota de R$ 450 de consultoria pra Padaria Estrela.",
+        "a": "Emite uma nota de R$ 450 de consultoria pra Padaria Aurora.",
         "b": "Emite essas 12 notas da planilha, uma por cliente.",
         "c": "Repete a nota do mês passado para o mesmo cliente."
       },
@@ -6228,7 +6238,7 @@
       },
       "fix": {
         "tab": "Corrigir",
-        "a": "Cancela a nota da Padaria Estrela. Saiu com o valor errado.",
+        "a": "Cancela a nota da Padaria Aurora. Saiu com o valor errado.",
         "b": "Essa nota foi recusada. O que aconteceu?"
       }
     },

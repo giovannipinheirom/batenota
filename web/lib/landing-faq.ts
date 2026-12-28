@@ -9,12 +9,13 @@ import { nfeStatusFromEnv, type NfeStatus } from "@/lib/nfe-availability";
  * always says what the page says (Google requires that).
  */
 export const FAQ_ITEMS = [
-  // The three types of invoice: the answer links to the guides of NF-e and NFC-e.
-  { id: "types", path: "/docs/nfe", extra: { path: "/docs/nfce" } },
   { id: "company", path: "/docs" },
+  { id: "certificate", path: "/docs" },
   { id: "revenue", path: "/docs" },
   { id: "city", path: "/docs/municipalities" },
   { id: "code", path: "/docs/payment-integrations" },
+  // The three types of invoice: the answer links to the guides of NF-e and NFC-e.
+  { id: "types", path: "/docs/nfe", extra: { path: "/docs/nfce" } },
 ] as const;
 
 export type FaqId = (typeof FAQ_ITEMS)[number]["id"];

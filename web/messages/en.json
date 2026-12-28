@@ -1235,9 +1235,7 @@
       },
       "meter": {
         "title": "Billed this year",
-        "status": "Within the MEI limit",
-        "issued": "Invoices issued by Batenota",
-        "manual": "Entered by you"
+        "status": "Within the MEI limit"
       },
       "points": {
         "alert": {
@@ -1258,7 +1256,14 @@
         "queued": "Queued",
         "pending": "Missing data"
       },
-      "label": "Example of the Batenota dashboard: a sale arrives and its invoice is authorized"
+      "label": "Example of the Batenota dashboard: a sale arrives and its invoice is authorized",
+      "notice": {
+        "from": "Email from Batenota",
+        "subject": "Estúdio Exemplo reached 80% of the MEI limit",
+        "body": "This year's revenue is getting close to the limit. Your invoices keep going out: this is only a notice.",
+        "used": "Already billed",
+        "left": "Still available"
+      }
     },
     "after": {
       "title": "After the sale, too.",
@@ -1294,8 +1299,8 @@
         "tab": "I asked my AI",
         "window": "Claude, with Batenota connected",
         "tag": "Connected",
-        "prompt": "Issue a R$ 450 consulting invoice to Padaria Estrela.",
-        "reply": "Invoice of R$ 450.00 to Padaria Estrela. Shall I issue it?",
+        "prompt": "Issue a R$ 450 consulting invoice to Padaria Aurora.",
+        "reply": "Invoice of R$ 450.00 to Padaria Aurora. Shall I issue it?",
         "amount": "R$ 450.00",
         "service": "Consulting"
       },
@@ -1315,7 +1320,7 @@
           "reply": "Two are still queued, waiting for authorization. Want me to check again?"
         },
         "cancel": {
-          "ask": "Cancel the Padaria Estrela invoice. The amount was wrong.",
+          "ask": "Cancel the Padaria Aurora invoice. The amount was wrong.",
           "reply": "That's the R$ 450.00 invoice, issued today. Do you confirm the cancellation?"
         }
       }
@@ -1353,8 +1358,8 @@
           "second": "February 5",
           "third": "March 5"
         },
-        "ask": "Issue an invoice of R$ 450 for consulting to Padaria Estrela.",
-        "reply": "Invoice of R$ 450.00 for Padaria Estrela. Shall I issue it?"
+        "ask": "Issue an invoice of R$ 450 for consulting to Padaria Aurora.",
+        "reply": "Invoice of R$ 450.00 for Padaria Aurora. Shall I issue it?"
       }
     }
   },
@@ -4066,8 +4071,8 @@
     "items": {
       "types": {
         "q": "Which invoices does Batenota issue?",
-        "a": "NFS-e, for services, on the national standard. NF-e, for products. NFC-e, the till receipt. Automatic issuance from sales platforms is NFS-e.",
-        "aTest": "On this installation, NF-e and NFC-e are in test mode only.",
+        "a": "The service invoice (NFS-e), on the national standard. It is the one that goes out by itself at every sale. The system also has the product invoice (NF-e) and the till receipt (NFC-e), which you issue from the dashboard.",
+        "aTest": "For now, NF-e and NFC-e are in test mode only.",
         "link": "NF-e guide",
         "link2": "NFC-e guide"
       },
@@ -4090,6 +4095,11 @@
         "q": "Does Batenota track my revenue?",
         "a": "For MEI, yes: it adds up the invoices of the year, shows how much is left before the limit and emails you when you get close. On Simples Nacional, you follow the invoices and your accountant can get each month's summary. It does not read your bank account.",
         "link": "See the documentation"
+      },
+      "certificate": {
+        "q": "What is the A1 digital certificate?",
+        "a": "It is a password-protected file that works as your company's signature on the internet. Batenota uses it to sign your invoices and stores it encrypted. You buy it from a certificate authority accredited by ICP-Brasil, and it is valid for one year. When buying, ask for the A1 type, as a file: the A3, on a card or token, does not work here.",
+        "link": "See how to get started"
       }
     }
   },
@@ -6201,8 +6211,8 @@
       "window": "Claude, connected to Batenota",
       "tag": "Example",
       "you": "You",
-      "ask": "Issue a R$ 450 consulting invoice to Padaria Estrela.",
-      "preview": "Check this before I issue it: R$ 450.00, consulting, Padaria Estrela, emailed to the customer. Shall I issue it?",
+      "ask": "Issue a R$ 450 consulting invoice to Padaria Aurora.",
+      "preview": "Check this before I issue it: R$ 450.00, consulting, Padaria Aurora, emailed to the customer. Shall I issue it?",
       "yes": "Go ahead.",
       "done": "Invoice authorized. The PDF and the XML were sent to the customer’s e-mail."
     },
@@ -6211,7 +6221,7 @@
       "label": "Kinds of request",
       "issue": {
         "tab": "Issue",
-        "a": "Issue a R$ 450 consulting invoice to Padaria Estrela.",
+        "a": "Issue a R$ 450 consulting invoice to Padaria Aurora.",
         "b": "Issue these 12 invoices from the spreadsheet, one per customer.",
         "c": "Repeat last month’s invoice for the same customer."
       },
@@ -6228,7 +6238,7 @@
       },
       "fix": {
         "tab": "Fix",
-        "a": "Cancel the Padaria Estrela invoice. It went out with the wrong amount.",
+        "a": "Cancel the Padaria Aurora invoice. It went out with the wrong amount.",
         "b": "This invoice was rejected. What happened?"
       }
     },
