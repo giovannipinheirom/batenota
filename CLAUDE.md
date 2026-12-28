@@ -94,8 +94,8 @@ yarn openapi:generate             # depois de mudar endpoints
 - Via amarela `#ffcf33`: deu certo. Via rosa `#ffb3c7`: precisa de atenção. As duas sempre com a palavra escrita.
 - Títulos em Gabarito, textos em Figtree, códigos em JetBrains Mono.
 - Elemento da marca: a borda picotada da nota (classe `.picote`). Logo: tira de nota e moeda formando um "b".
-- Página inicial: o foco é a facilidade de emitir e o controle de faturamento. O total do ano e o aviso de limite existem só para MEI (`api/src/modules/mei-limit`); não prometa para outros regimes.
-- Frases: "Nota fácil. Faturamento sob controle.", "Vendeu? A nota já saiu.", "A nota bate com o dinheiro." e "Nota fiscal simples para quem é do Simples."
+- Página inicial: a promessa principal é a nota sair sozinha a cada venda; o controle de faturamento vem em segundo. O total do ano e o aviso de limite existem só para MEI (`api/src/modules/mei-limit`); não prometa para outros regimes.
+- Frases: "Vendeu? A nota sai sozinha.", "Nota fácil. Faturamento sob controle.", "A nota bate com o dinheiro." e "Nota fiscal simples para quem é do Simples."
 - Tom: direto e simples, para quem não entende de imposto. Nada de letras maiúsculas espaçadas ou jargão técnico.
 
 ## Vercel

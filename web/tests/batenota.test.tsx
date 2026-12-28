@@ -24,7 +24,7 @@ describe("home da Batenota", () => {
     const m = locale === "pt" ? pt : en;
     const { container } = home(locale);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect([...container.querySelectorAll("main h2")].map((h) => h.textContent)).toEqual([m.Home.steps.title, m.Home.panel.title, m.Home.after.title, m.LandingFaq.title, m.Home.closing.title]);
+    expect([...container.querySelectorAll("main h2")].map((h) => h.textContent)).toEqual([m.Home.steps.title, m.Home.ways.title, m.Home.panel.title, m.Home.after.title, m.LandingFaq.title, m.Home.closing.title]);
   });
 
   it("promises no free invoices, prices or testimonials taken from the original project", () => {
